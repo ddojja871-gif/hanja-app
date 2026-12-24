@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한자 한 획 — 전국한자능력검정시험 배정한자 학습</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 해서체(LXGW WenKai TC / Noto Serif TC) & 본문(Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hanzi Writer 3.5 -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hanji: '#FAF6EE',
+            hanjiDark: '#F0E9DC',
+            ink: '#1F1B18',
+            muted: '#6B6259',
+            seal: '#B83227',
+            sealDark: '#96251C',
+            celadon: '#2F5D62',
+            celadonLight: '#E8F0F0',
+            borderWarm: '#E3DACB',
+            amberDeep: '#B45309'
+          },
+          fontFamily: {
+            sans: ['"Pretendard"', '"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Noto Serif KR"', '"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FAF6EE;
+      color: #1F1B18;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 해서체(Kaishu) 우선 서체 스택 */
+    .hanja-kai {
+      font-family: 'LXGW WenKai TC', 'KaiTi', 'Kaiti TC', 'DFKai-SB', 'BiauKai', 'Gungsuh', '궁서체', '궁서', 'Noto Serif TC', 'Noto Serif KR', serif;
+    }
+    .hanja-gungsuh {
+      font-family: 'Gungsuh', '궁서체', '궁서', 'DFKai-SB', 'LXGW WenKai TC', serif;
+    }
+    .hanja-serif {
+      font-family: 'Noto Serif TC', 'Noto Serif KR', serif;
+    }
+
+    /* 낙관 스타일 */
+    .seal-stamp {
+      background: linear-gradient(145deg, #CF3D30, #96251C);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), 0 2px 6px rgba(184,50,39,0.28);
+    }
+
+    /* 쓰기판 격자 */
+    .grid-mi {
+      background-image:
+        linear-gradient(to right, rgba(184,50,39,0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184,50,39,0.22) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 49.4%, rgba(184,50,39,0.16) 49.6%, rgba(184,50,39,0.16) 50.4%, transparent 50.6%),
+        linear-gradient(-45deg, transparent 49.4%, rgba(184,50,39,0.16) 49.6%, rgba(184,50,39,0.16) 50.4%, transparent 50.6%);
+      background-position: center center;
+      background-size: 50% 100%, 100% 50%, 100% 100%, 100% 100%;
+    }
+    .grid-cross {
+      background-image:
+        linear-gradient(to right, rgba(184,50,39,0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184,50,39,0.24) 1px, transparent 1px);
+      background-position: center center;
+      background-size: 50% 100%, 100% 50%;
+    }
+    .grid-none {
+      background-image: none;
+    }
+
+    /* 강조 펄스 */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 50, 39, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(184, 50, 39, 0); }
+    }
+    .pulse-next {
+      animation: gentlePulse 1.5s infinite;
+    }
+
+    /* A4 인쇄 시트 미리보기 */
+    .print-page {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 210mm;
+      min-height: 270mm;
+      margin: 0 auto 20px auto;
+      padding: 12mm;
+      border: 1px solid #E3DACB;
+      box-shadow: 0 8px 24px rgba(31,27,24,0.08);
+      border-radius: 6px;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-cell {
+      border: 1.5px solid #96251C;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-cell.p-mi {
+      background-image:
+        linear-gradient(to right, transparent 49.4%, rgba(184,50,39,0.28) 49.6%, rgba(184,50,39,0.28) 50.4%, transparent 50.6%),
+        linear-gradient(to bottom, transparent 49.4%, rgba(184,50,39,0.28) 49.6%, rgba(184,50,39,0.28) 50.4%, transparent 50.6%),
+        linear-gradient(45deg, transparent 49.5%, rgba(184,50,39,0.16) 49.7%, rgba(184,50,39,0.16) 50.3%, transparent 50.5%),
+        linear-gradient(-45deg, transparent 49.5%, rgba(184,50,39,0.16) 49.7%, rgba(184,50,39,0.16) 50.3%, transparent 50.5%);
+    }
+    .print-cell.p-cross {
+      background-image:
+        linear-gradient(to right, transparent 49.4%, rgba(184,50,39,0.28) 49.6%, rgba(184,50,39,0.28) 50.4%, transparent 50.6%),
+        linear-gradient(to bottom, transparent 49.4%, rgba(184,50,39,0.28) 49.6%, rgba(184,50,39,0.28) 50.4%, transparent 50.6%);
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #printPreviewContainer { padding: 0 !important; margin: 0 !important; display: block !important; width: 100% !important; }
+      .print-page {
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 상단 헤더 ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-borderWarm shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- 로고 & 타이틀 & 통계 배지 -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="seal-stamp w-11 h-11 rounded-lg flex items-center justify-center text-white hanja-kai text-2xl font-bold select-none shrink-0">
+              筆
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-ink leading-tight">
+                한자 한 획 <span class="text-xs sm:text-sm font-medium text-muted">(전국한자능력검정시험 배정한자 학습)</span>
+              </h1>
+              <div id="headerStats" class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-hanji border border-borderWarm text-ink">등록 <span id="statTotal">0</span>자</span>
+                <span class="px-2 py-0.5 rounded-full bg-celadonLight text-celadon">외움 <span id="statKnown">0</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amberDeep border border-amber-200">헷갈림 <span id="statConfused">0</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-red-50 text-seal border border-red-200">오늘 <span id="statToday">0</span>자</span>
+              </div>
+            </div>
+          </div>
+          <button id="btnToggleApiMobile" type="button" class="xl:hidden px-3 py-1.5 rounded-lg border border-borderWarm bg-hanji text-xs font-medium text-ink flex items-center gap-1.5 shrink-0">
+            <span id="apiDotMobile" class="w-2 h-2 rounded-full bg-gray-400"></span>
+            API 키
+          </button>
+        </div>
+      </div>
+
+      <!-- Gemini API 키 입력란 -->
+      <div id="apiKeyPanel" class="hidden xl:flex flex-col sm:flex-row sm:items-center gap-2 bg-hanji border border-borderWarm rounded-xl px-3 py-2">
+        <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200 shrink-0">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+          <span id="apiStatusText">기본 모드</span>
+        </span>
+        <div class="flex items-center gap-1.5">
+          <input id="apiKeyInput" type="password" placeholder="Gemini API 키 (선택 · 자동저장)" class="w-44 sm:w-52 px-2.5 py-1.5 text-xs bg-white border border-borderWarm rounded-lg focus:outline-none focus:ring-2 focus:ring-seal/30" />
+          <button id="btnToggleKeyVis" type="button" class="px-2 py-1.5 text-xs bg-white hover:bg-gray-50 border border-borderWarm rounded-lg text-muted shrink-0">보기</button>
+          <button id="btnSaveApiKey" type="button" class="px-2.5 py-1.5 text-xs font-semibold bg-ink hover:bg-black text-white rounded-lg shrink-0">저장</button>
+          <button id="btnClearApiKey" type="button" class="px-2 py-1.5 text-xs bg-white hover:bg-red-50 text-seal border border-red-200 rounded-lg shrink-0">삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 네비게이션 탭 -->
+    <div class="border-t border-borderWarm bg-[#FBF8F2]">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <nav class="flex items-center gap-1 overflow-x-auto">
+            <button data-tab="study" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-seal text-white shadow-sm">학습 · 획순</button>
+            <button data-tab="quiz" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-ink hover:bg-hanjiDark">뜻·음 퀴즈</button>
+            <button data-tab="print" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-ink hover:bg-hanjiDark">해서체 인쇄</button>
+            <button data-tab="manage" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-ink hover:bg-hanjiDark">나무위키 · 한자 관리</button>
+          </nav>
+
+          <button id="btnToggleExtLevels" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-celadonLight text-celadon border border-celadon/25 hover:bg-celadon hover:text-white transition">
+            3급~특급 확장 보기 ▾
+          </button>
+        </div>
+
+        <!-- 기본 급수 탭 (8급~4급, 누적 1,000자) -->
+        <div id="baseLevelBar" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <!-- 확장 급수 탭 (3급Ⅱ~특급, 접기 영역) -->
+        <div id="extLevelBar" class="hidden flex-wrap items-center gap-1.5 pt-1.5 border-t border-borderWarm/70"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 토스트 알림 -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 메인 영역 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5">
+
+    <!-- ============================================================
+         탭 1: 학습 · 획순
+         ============================================================ -->
+    <section id="tab-study" class="tab-panel space-y-4">
+      <!-- 상단 학습 제어 바 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="studyStatusFilter" class="px-3 py-1.5 rounded-lg bg-hanji border border-borderWarm text-xs font-semibold text-ink">
+            <option value="all">상태: 전체</option>
+            <option value="unseen">미학습</option>
+            <option value="known">외움</option>
+            <option value="confused">헷갈림</option>
+          </select>
+          <div class="flex items-center gap-1">
+            <input id="studyQuickSearch" type="text" placeholder="한자·훈·음 빠른 이동" class="w-36 sm:w-44 px-2.5 py-1.5 rounded-lg bg-hanji border border-borderWarm text-xs focus:outline-none focus:ring-2 focus:ring-seal/30" />
+            <button id="btnQuickJump" type="button" class="px-2.5 py-1.5 rounded-lg bg-ink text-white text-xs font-semibold">이동</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="studyQueueBadge" class="text-xs font-bold text-celadon">0 / 0</span>
+          <button id="btnReshuffle" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-seal/40 text-seal text-xs font-bold">
+            ↻ 새 랜덤 순서
+          </button>
+        </div>
+      </div>
+
+      <!-- 빈 상태 -->
+      <div id="studyEmptyState" class="hidden bg-white border border-borderWarm rounded-2xl p-10 text-center shadow-sm">
+        <div class="hanja-kai text-5xl text-muted mb-2">無</div>
+        <h2 class="text-lg font-bold text-ink mb-1">해당 조건의 한자가 없습니다</h2>
+        <p class="text-sm text-muted mb-4">필터를 해제하거나 ‘나무위키 · 한자 관리’ 탭에서 해당 급수 한자를 붙여넣어 주세요.</p>
+        <button id="btnStudyEmptyReset" type="button" class="px-4 py-2 rounded-xl bg-seal text-white text-sm font-semibold">전체(등록된 급수) 보기</button>
+      </div>
+
+      <!-- 본 학습 그리드 -->
+      <div id="studyMainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 좌측: 획순 쓰기판 -->
+        <div class="lg:col-span-7 bg-white border border-borderWarm rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex p-1 rounded-xl bg-hanji border border-borderWarm">
+              <button id="btnModeDemo" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-ink text-white shadow-sm">시범 보기</button>
+              <button id="btnModePractice" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink">직접 쓰기</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="gridStyleSelect" class="px-2.5 py-1.5 rounded-lg bg-hanji border border-borderWarm text-xs font-medium">
+                <option value="grid-mi">米자격자</option>
+                <option value="grid-cross">십자선</option>
+                <option value="grid-none">격자 없음</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 text-xs bg-hanji px-2.5 py-1.5 rounded-lg border border-borderWarm cursor-pointer select-none">
+                <input id="chkShowOutline" type="checkbox" checked class="accent-seal" />
+                <span>밑그림</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <div class="flex items-center justify-between w-full max-w-[340px] mb-2">
+              <span id="currentLevelLabel" class="text-xs font-bold text-celadon">8급</span>
+              <span id="strokeCounterBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-seal border border-red-200">0 / 0 획</span>
+            </div>
+
+            <div id="writerStage" class="relative w-full max-w-[340px] aspect-square rounded-2xl border-2 border-seal/70 bg-[#FFFEFC] grid-mi overflow-hidden shadow-inner select-none touch-none">
+              <div id="bgOutlineChar" class="hanja-kai pointer-events-none absolute inset-0 flex items-center justify-center text-[#1F1B18]/15 select-none" style="font-size: 225px; line-height: 1;"></div>
+              <div id="hanziWriterTarget" class="relative z-10 w-full h-full flex items-center justify-center"></div>
+              <canvas id="freeCanvas" class="hidden absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"></canvas>
+              <div id="writerLoading" class="hidden absolute inset-0 z-30 bg-white/80 flex items-center justify-center text-sm text-muted font-medium">획순 불러오는 중...</div>
+            </div>
+
+            <div class="w-full max-w-[340px] mt-3">
+              <div class="w-full h-2 bg-hanjiDark rounded-full overflow-hidden">
+                <div id="strokeProgressFill" class="h-full bg-seal rounded-full transition-all duration-200" style="width: 0%;"></div>
+              </div>
+              <p id="strokeStatusMessage" class="text-xs text-center text-muted mt-2 min-h-[18px]">[다음 획 그리기]를 누르면 1획씩 그려집니다.</p>
+            </div>
+
+            <!-- 시범 보기 컨트롤 -->
+            <div id="demoControls" class="w-full max-w-[440px] mt-4 space-y-2.5">
+              <button id="btnNextStroke" type="button" class="w-full py-3 rounded-xl bg-seal hover:bg-sealDark text-white font-bold text-base shadow-md transition">
+                다음 획 그리기 <span class="text-xs font-normal opacity-85">(Space / →)</span>
+              </button>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btnPrevStroke" type="button" class="py-2 rounded-lg bg-hanji hover:bg-hanjiDark border border-borderWarm text-xs font-semibold">이전 획</button>
+                <button id="btnResetStrokes" type="button" class="py-2 rounded-lg bg-hanji hover:bg-hanjiDark border border-borderWarm text-xs font-semibold">처음부터 (R)</button>
+                <button id="btnAnimateAll" type="button" class="py-2 rounded-lg bg-celadon hover:opacity-90 text-white text-xs font-semibold">전체 시범</button>
+              </div>
+            </div>
+
+            <!-- 직접 쓰기 컨트롤 -->
+            <div id="practiceControls" class="hidden w-full max-w-[440px] mt-4 space-y-2.5">
+              <button id="btnPracticeNextStroke" type="button" disabled class="w-full py-3 rounded-xl bg-seal hover:bg-sealDark text-white font-bold text-base shadow-md transition disabled:opacity-45 disabled:cursor-not-allowed">
+                1획을 먼저 써 주세요
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnPracticeHint" type="button" class="py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amberDeep">힌트 보기</button>
+                <button id="btnPracticeReset" type="button" class="py-2 rounded-lg bg-hanji hover:bg-hanjiDark border border-borderWarm text-xs font-semibold">지우고 처음부터 (R)</button>
+              </div>
+            </div>
+
+            <!-- 자유 붓글씨 폴백 컨트롤 -->
+            <div id="freeCanvasControls" class="hidden w-full max-w-[440px] mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+              <p id="freeFallbackReason" class="text-xs text-amberDeep font-medium">자유 붓글씨 따라 쓰기 모드입니다.</p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <button id="btnFreeCountStroke" type="button" class="px-2.5 py-1.5 rounded-lg bg-seal text-white text-xs font-bold">획 카운트 +1</button>
+                  <input id="brushSizeInput" type="range" min="4" max="24" value="12" class="w-20 accent-seal" />
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="btnFreeUndo" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-borderWarm text-xs font-semibold">되돌리기</button>
+                  <button id="btnFreeClear" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-seal">지우기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 정보 카드 & AI 확장 -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="infoLevelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-seal text-white">8급</span>
+                <span id="infoRadicalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-hanji border border-borderWarm">부수: -</span>
+                <span id="infoStrokesBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-hanji border border-borderWarm">총 -획</span>
+              </div>
+              <button id="btnToggleMeaning" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-hanji border border-borderWarm">훈·음 가리기</button>
+            </div>
+
+            <div class="flex items-center gap-4 pb-4 border-b border-borderWarm">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-hanji border border-borderWarm flex items-center justify-center">
+                <span id="infoCharDisplay" class="hanja-kai text-6xl sm:text-7xl text-ink leading-none select-text">校</span>
+              </div>
+              <div id="infoMeaningBox" class="flex-1 min-w-0">
+                <div class="text-xs text-muted mb-1">훈(뜻) · 음(소리)</div>
+                <div id="infoHunEum" class="text-2xl font-extrabold text-ink break-keep">학교 교</div>
+                <div id="infoStatusTag" class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-muted">미학습</div>
+              </div>
+            </div>
+
+            <div class="py-3.5 border-b border-borderWarm">
+              <h3 class="text-xs font-bold text-muted mb-2">대표 활용 단어</h3>
+              <div id="infoWordsList" class="space-y-1.5"></div>
+            </div>
+
+            <div class="pt-4 grid grid-cols-2 gap-2">
+              <button id="btnMarkKnown" type="button" class="py-2.5 rounded-xl border border-celadon/40 bg-white hover:bg-celadonLight text-celadon font-bold text-sm transition">✓ 외움</button>
+              <button id="btnMarkConfused" type="button" class="py-2.5 rounded-xl border border-amber-300 bg-white hover:bg-amber-50 text-amberDeep font-bold text-sm transition">! 헷갈림</button>
+            </div>
+
+            <div class="mt-2.5 grid grid-cols-2 gap-2">
+              <button id="btnPrevChar" type="button" class="py-2.5 rounded-xl bg-hanji hover:bg-hanjiDark border border-borderWarm text-sm font-semibold">← 이전 (P)</button>
+              <button id="btnNextChar" type="button" class="py-2.5 rounded-xl bg-ink hover:bg-black text-white text-sm font-semibold">다음 한자 (N) →</button>
+            </div>
+          </div>
+
+          <!-- Gemini AI 학습 보조 -->
+          <div class="bg-white border border-borderWarm rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-sm font-bold text-ink">✨ Gemini AI 보조</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnAiMnemonic" type="button" class="px-2.5 py-1.5 rounded-lg bg-hanji hover:bg-red-50 border border-borderWarm text-xs font-semibold">AI 연상 암기법</button>
+                <button id="btnAiWords" type="button" class="px-2.5 py-1.5 rounded-lg bg-hanji hover:bg-red-50 border border-borderWarm text-xs font-semibold">AI 활용 단어/예문</button>
+              </div>
+            </div>
+            <div id="aiResultBox" class="text-xs text-muted bg-hanji rounded-xl p-3 border border-borderWarm min-h-[60px] whitespace-pre-line leading-relaxed">
+              상단에 Gemini API 키를 입력하면 연상 암기법과 추가 단어·예문을 생성할 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         탭 2: 뜻·음 퀴즈
+         ============================================================ -->
+    <section id="tab-quiz" class="tab-panel hidden">
+      <div id="quizSetupCard" class="max-w-2xl mx-auto bg-white border border-borderWarm rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-ink">뜻·음 맞히기 퀴즈</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">출제 범위</label>
+            <select id="quizScopeSelect" class="w-full px-3 py-2.5 rounded-xl bg-hanji border border-borderWarm text-sm font-medium">
+              <option value="current">현재 선택 급수</option>
+              <option value="confused">헷갈림 체크 한자만</option>
+              <option value="today">오늘 본 한자만</option>
+              <option value="all">등록된 전체 급수</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">문항 수</label>
+            <select id="quizCountSelect" class="w-full px-3 py-2.5 rounded-xl bg-hanji border border-borderWarm text-sm font-medium">
+              <option value="5">5문제</option>
+              <option value="10" selected>10문제</option>
+              <option value="20">20문제</option>
+              <option value="30">30문제</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">문제 유형</label>
+          <select id="quizTypeSelect" class="w-full px-3 py-2.5 rounded-xl bg-hanji border border-borderWarm text-sm font-medium">
+            <option value="mixed">혼합 랜덤</option>
+            <option value="charToMeaning">한자 → 훈·음</option>
+            <option value="meaningToChar">훈·음 → 한자 (해서체)</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
+          <input id="chkQuizAutoConfuse" type="checkbox" checked class="w-4 h-4 accent-seal" />
+          <span>오답 시 자동으로 <strong>헷갈림</strong> 등록</span>
+        </label>
+        <button id="btnStartQuiz" type="button" class="w-full py-3.5 rounded-xl bg-seal hover:bg-sealDark text-white font-bold text-base shadow-md">퀴즈 시작하기</button>
+      </div>
+
+      <div id="quizPlayCard" class="hidden max-w-2xl mx-auto bg-white border border-borderWarm rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span id="quizProgressLabel" class="text-sm font-bold text-seal">1 / 10</span>
+          <span id="quizScoreLive" class="text-xs font-semibold text-muted">정답 0개</span>
+        </div>
+        <div class="w-full h-2 bg-hanjiDark rounded-full overflow-hidden mb-5">
+          <div id="quizProgressBar" class="h-full bg-seal transition-all" style="width: 10%;"></div>
+        </div>
+        <div id="quizPromptBox" class="bg-hanji border border-borderWarm rounded-2xl p-6 text-center mb-4"></div>
+        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+        <div id="quizFeedbackBox" class="hidden rounded-xl p-3.5 mb-4 border text-sm"></div>
+        <div class="flex justify-between">
+          <button id="btnQuitQuiz" type="button" class="px-4 py-2 rounded-xl border border-borderWarm text-sm text-muted">그만하기</button>
+          <button id="btnNextQuizQuestion" type="button" class="hidden px-6 py-2.5 rounded-xl bg-ink text-white text-sm font-bold">다음 문제 →</button>
+        </div>
+      </div>
+
+      <div id="quizResultCard" class="hidden max-w-2xl mx-auto bg-white border border-borderWarm rounded-2xl p-6 shadow-sm text-center">
+        <div class="hanja-kai text-5xl text-seal mb-2">完</div>
+        <h2 class="text-2xl font-bold mb-1">퀴즈 결과</h2>
+        <p id="quizResultSummary" class="text-muted mb-5"></p>
+        <div id="quizWrongList" class="hidden text-left bg-hanji border border-borderWarm rounded-xl p-4 mb-5 max-h-56 overflow-y-auto space-y-1.5"></div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button id="btnRetryWrongQuiz" type="button" class="hidden px-4 py-2.5 rounded-xl bg-amberDeep text-white text-sm font-bold">틀린 한자 다시 풀기</button>
+          <button id="btnNewQuizSetup" type="button" class="px-4 py-2.5 rounded-xl bg-ink text-white text-sm font-bold">새 퀴즈 설정</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         탭 3: 해서체 인쇄 (A4)
+         ============================================================ -->
+    <section id="tab-print" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <aside class="no-print lg:col-span-4 bg-white border border-borderWarm rounded-2xl p-5 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-ink">해서체 A4 인쇄 설정</h2>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">인쇄 양식</label>
+            <select id="printTypeSelect" class="w-full px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-sm font-medium">
+              <option value="worksheet">쓰기 연습지 (해서체 따라쓰기)</option>
+              <option value="testHideMeaning">시험지 (훈·음 가리기)</option>
+              <option value="testHideChar">시험지 (한자 가리기)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">인쇄 대상</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-pt="level" class="pt-btn px-2 py-2 rounded-lg text-xs font-bold border border-seal bg-red-50 text-seal">현재 급수</button>
+              <button data-pt="today" class="pt-btn px-2 py-2 rounded-lg text-xs font-medium border border-borderWarm bg-white">오늘 본 한자</button>
+              <button data-pt="confused" class="pt-btn px-2 py-2 rounded-lg text-xs font-medium border border-borderWarm bg-white">헷갈림 한자</button>
+              <button data-pt="custom" class="pt-btn px-2 py-2 rounded-lg text-xs font-medium border border-borderWarm bg-white">직접 선택 (<span id="printCustomCount">0</span>)</button>
+            </div>
+          </div>
+
+          <!-- 직접 선택 패널 (검색 + 페이지네이션) -->
+          <div id="printCustomPanel" class="hidden border border-borderWarm rounded-xl p-3 bg-hanji space-y-2">
+            <input id="printCustomSearch" type="text" placeholder="한자/훈/음 검색" class="w-full px-2.5 py-1.5 text-xs bg-white border border-borderWarm rounded-lg" />
+            <div id="printCustomGrid" class="grid grid-cols-5 gap-1"></div>
+            <div class="flex items-center justify-between text-[11px]">
+              <button id="btnPrintCustomPrev" type="button" class="px-2 py-1 bg-white border border-borderWarm rounded">이전</button>
+              <span id="printCustomPageInfo" class="text-muted">1 / 1</span>
+              <button id="btnPrintCustomNext" type="button" class="px-2 py-1 bg-white border border-borderWarm rounded">다음</button>
+            </div>
+          </div>
+
+          <!-- 대량 인쇄 보호 (범위 제한) -->
+          <div class="p-3 rounded-xl bg-celadonLight/70 border border-celadon/25 space-y-1.5">
+            <div class="text-xs font-bold text-celadon">대량 인쇄 보호 (출력 범위)</div>
+            <div class="flex items-center gap-2 text-xs">
+              <input id="printRangeStart" type="number" min="1" value="1" class="w-16 px-2 py-1 bg-white border border-borderWarm rounded text-center" />
+              <span>번 ~</span>
+              <input id="printRangeEnd" type="number" min="1" value="20" class="w-16 px-2 py-1 bg-white border border-borderWarm rounded text-center" />
+              <span>번</span>
+              <span id="printTotalAvail" class="text-muted ml-auto">(전체 0자)</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">학습지 제목</label>
+            <input id="printTitleInput" type="text" value="한자 해서체 쓰기 연습지" class="w-full px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">서체</label>
+              <select id="printFontSelect" class="w-full px-2 py-2 rounded-lg bg-hanji border border-borderWarm text-xs">
+                <option value="hanja-kai">해서체 (WenKai)</option>
+                <option value="hanja-gungsuh">궁서체 (시스템)</option>
+                <option value="hanja-serif">명조/바탕체</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1">격자선</label>
+              <select id="printGridSelect" class="w-full px-2 py-2 rounded-lg bg-hanji border border-borderWarm text-xs">
+                <option value="p-mi">米자격자</option>
+                <option value="p-cross">십자선</option>
+                <option value="">빈 네모</option>
+              </select>
+            </div>
+          </div>
+
+          <label id="printAnswerKeyWrap" class="hidden flex items-center gap-2 text-xs text-ink cursor-pointer">
+            <input id="chkIncludeAnswerKey" type="checkbox" checked class="accent-seal" />
+            <span>정답지 별도 페이지 포함</span>
+          </label>
+
+          <button id="btnDoPrint" type="button" class="w-full py-3 rounded-xl bg-seal hover:bg-sealDark text-white font-bold text-sm shadow-md">
+            🖨️ 해서체 A4 인쇄 / PDF 저장
+          </button>
+        </aside>
+
+        <div id="printPreviewContainer" class="lg:col-span-8"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         탭 4: 나무위키 · 한자 관리
+         ============================================================ -->
+    <section id="tab-manage" class="tab-panel hidden space-y-5">
+      <!-- 나무위키 배정한자 일괄 붙여넣기 자동 파서 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-ink">나무위키 배정한자 일괄 붙여넣기 (자동 파서)</h2>
+            <p class="text-xs text-muted">나무위키 <strong>전국한자능력검정시험/배정한자</strong> 페이지의 본문/표를 복사해 붙여넣으면 급수 헤더와 한자·훈음을 자동으로 인식합니다.</p>
+          </div>
+          <select id="parserDefaultLevel" class="px-3 py-1.5 rounded-lg bg-hanji border border-borderWarm text-xs font-semibold">
+            <option value="auto">급수 헤더 자동 감지</option>
+            <option value="8급">수동 지정: 8급</option>
+            <option value="7급Ⅱ">수동 지정: 7급Ⅱ</option>
+            <option value="7급">수동 지정: 7급</option>
+            <option value="6급Ⅱ">수동 지정: 6급Ⅱ</option>
+            <option value="6급">수동 지정: 6급</option>
+            <option value="5급Ⅱ">수동 지정: 5급Ⅱ</option>
+            <option value="5급">수동 지정: 5급</option>
+            <option value="4급Ⅱ">수동 지정: 4급Ⅱ</option>
+            <option value="4급">수동 지정: 4급</option>
+            <option value="3급Ⅱ">수동 지정: 3급Ⅱ</option>
+            <option value="3급">수동 지정: 3급</option>
+            <option value="2급">수동 지정: 2급</option>
+            <option value="1급">수동 지정: 1급</option>
+            <option value="특급Ⅱ">수동 지정: 특급Ⅱ</option>
+            <option value="특급">수동 지정: 특급</option>
+          </select>
+        </div>
+
+        <textarea id="parserInput" rows="5" placeholder="예) 3급Ⅱ&#10;家(집 가), 歌(노래 가) 또는 校敎九國軍... 또는 나무위키 Ctrl+A 복사 텍스트 그대로 붙여넣기" class="w-full p-3 rounded-xl bg-hanji border border-borderWarm text-xs font-mono focus:outline-none focus:ring-2 focus:ring-celadon/40"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer">
+            <input id="chkParserOverwriteLevel" type="checkbox" checked class="accent-seal" />
+            <span>기존 중복 한자의 급수를 붙여넣은 기준으로 덮어쓰기</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button id="btnParsePreview" type="button" class="px-4 py-2 rounded-xl bg-celadon text-white text-xs font-bold hover:opacity-90">분석 미리보기</button>
+            <button id="btnParseApply" type="button" disabled class="px-4 py-2 rounded-xl bg-seal text-white text-xs font-bold disabled:opacity-40">일괄 적용</button>
+          </div>
+        </div>
+        <div id="parserPreviewBox" class="hidden p-3 rounded-xl bg-hanji border border-borderWarm text-xs text-ink"></div>
+      </div>
+
+      <!-- AI 일괄 보완 & 백업/복원 도구 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="manageSearchInput" type="text" placeholder="한자/훈/음 검색" class="w-44 sm:w-56 px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-xs" />
+          <select id="manageMissingFilter" class="px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-xs font-semibold">
+            <option value="all">필터: 전체</option>
+            <option value="missing">부수/총획/단어 비어있음</option>
+          </select>
+          <span id="manageCountLabel" class="text-xs font-bold text-muted">0자</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnAiBatchEnrich" type="button" class="px-3 py-2 rounded-xl bg-celadonLight text-celadon border border-celadon/30 text-xs font-bold hover:bg-celadon hover:text-white transition">✨ AI 일괄 보완 (최대 15자)</button>
+          <button id="btnOpenAddModal" type="button" class="px-3 py-2 rounded-xl bg-ink text-white text-xs font-bold">+ 한자 추가</button>
+          <button id="btnExportJson" type="button" class="px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-xs font-semibold">JSON 백업</button>
+          <button id="btnExportCsv" type="button" class="px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-xs font-semibold">CSV 내보내기</button>
+          <label class="px-3 py-2 rounded-xl bg-hanji border border-borderWarm text-xs font-semibold cursor-pointer">
+            JSON 복원
+            <input id="inputImportJson" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btnResetDefaultData" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-xs font-semibold text-seal">기본 1,000자 초기화</button>
+        </div>
+      </div>
+
+      <!-- 목록 테이블 (페이지당 50개) -->
+      <div class="bg-white border border-borderWarm rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-hanji border-b border-borderWarm text-muted">
+              <tr>
+                <th class="px-3 py-2.5">한자</th>
+                <th class="px-3 py-2.5">급수</th>
+                <th class="px-3 py-2.5">훈·음</th>
+                <th class="px-3 py-2.5">부수</th>
+                <th class="px-3 py-2.5">총획</th>
+                <th class="px-3 py-2.5">대표 단어</th>
+                <th class="px-3 py-2.5 text-right">관리</th>
+              </tr>
+            </thead>
+            <tbody id="manageTableBody" class="divide-y divide-borderWarm/60"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-hanji border-t border-borderWarm flex items-center justify-between text-xs">
+          <button id="btnManagePrev" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-borderWarm font-semibold">← 이전</button>
+          <span id="managePageInfo" class="font-bold text-ink">1 / 1</span>
+          <button id="btnManageNext" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-borderWarm font-semibold">다음 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 안내 -->
+  <footer class="no-print border-t border-borderWarm bg-white/80 py-4 px-4 text-center text-xs text-muted">
+    기본 내장 1,000자(8급~4급)는 한국어문회 배정한자 체계를 바탕으로 구성되었으며, 최신 개정본·3급~특급(총 5,978자)과 완전히 일치시키려면 ‘나무위키 · 한자 관리’ 탭의 자동 파서에 원문 표를 붙여넣어 즉시 동기화하세요.
+  </footer>
+
+  <!-- 한자 추가/수정 모달 -->
+  <div id="hanjaModal" class="no-print hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-borderWarm shadow-xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">한자 등록 / 수정</h3>
+        <button id="btnCloseModal" type="button" class="text-muted text-xl px-2">×</button>
+      </div>
+      <form id="hanjaForm" class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <input id="fChar" required maxlength="2" placeholder="한자" class="hanja-kai text-xl text-center px-2 py-1.5 bg-hanji border border-borderWarm rounded-lg" />
+          <select id="fLevel" class="px-2 py-2 bg-hanji border border-borderWarm rounded-lg text-xs font-semibold"></select>
+          <input id="fStrokes" type="number" min="1" max="50" placeholder="총획" class="px-2 py-1.5 bg-hanji border border-borderWarm rounded-lg text-xs" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="fHunEum" required placeholder="훈음 (예: 학교 교)" class="col-span-2 px-2.5 py-1.5 bg-hanji border border-borderWarm rounded-lg text-xs" />
+          <input id="fRadical" placeholder="부수 (木)" class="hanja-kai px-2.5 py-1.5 bg-hanji border border-borderWarm rounded-lg text-xs text-center" />
+        </div>
+        <input id="fWords" placeholder="대표 단어 (쉼표 구분, 예: 學校(학교), 校長(교장))" class="w-full px-2.5 py-1.5 bg-hanji border border-borderWarm rounded-lg text-xs" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl border border-borderWarm text-xs font-semibold">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-seal text-white text-xs font-bold">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. 급수 메타데이터 (공식 목표 한자 수)
+     *************************************************************************/
+    const BASE_LEVELS = [
+      { id: '8급', target: 50 },
+      { id: '7급Ⅱ', target: 50 },
+      { id: '7급', target: 50 },
+      { id: '6급Ⅱ', target: 75 },
+      { id: '6급', target: 75 },
+      { id: '5급Ⅱ', target: 100 },
+      { id: '5급', target: 100 },
+      { id: '4급Ⅱ', target: 250 },
+      { id: '4급', target: 250 }
+    ];
+    const EXT_LEVELS = [
+      { id: '3급Ⅱ', target: 500 },
+      { id: '3급', target: 317 },
+      { id: '2급', target: 538 },
+      { id: '1급', target: 1145 },
+      { id: '특급Ⅱ', target: 1150 },
+      { id: '특급', target: 1328 }
+    ];
+    const ALL_LEVEL_IDS = [...BASE_LEVELS, ...EXT_LEVELS].map(x => x.id);
+
+    /*************************************************************************
+     * 2. 기본 내장 한자 1,000자 압축 데이터 (8급~4급, 누락 없음)
+     *************************************************************************/
+    const DEFAULT_COMPACT_DATA = {
+      '8급': '校:학교 교,敎:가르칠 교,九:아홉 구,國:나라 국,軍:군사 군,金:쇠 금/성 김,南:남녘 남,女:여자 녀,年:해 년,大:큰 대,東:동녘 동,六:여섯 륙,萬:일만 만,母:어미 모,木:나무 목,門:문 문,民:백성 민,白:흰 백,父:아비 부,北:북녘 북,四:넉 사,山:메 산,三:석 삼,生:날 생,西:서녘 서,先:먼저 선,小:작을 소,水:물 수,室:집 실,十:열 십,五:다섯 오,王:임금 왕,外:바깥 외,月:달 월,二:두 이,人:사람 인,一:한 일,日:날 일,長:길 장,弟:아우 제,中:가운데 중,靑:푸를 청,寸:마디 촌,七:일곱 칠,土:흙 토,八:여덟 팔,學:배울 학,韓:나라 한,兄:형 형,火:불 화',
+      '7급Ⅱ': '家:집 가,歌:노래 가,間:사이 간,江:강 강,車:수레 차,工:장인 공,空:빌 공,口:입 구,記:기록할 기,氣:기운 기,內:안 내,農:농사 농,答:대답 답,道:길 도,冬:겨울 동,洞:골 동,動:움직일 동,來:올 래,力:힘 력,老:늙을 로,里:마을 리,林:수풀 림,立:설 립,每:매양 매,名:이름 명,明:밝을 명,問:물을 문,文:글월 문,物:물건 물,方:모 방,百:일백 백,夫:지아비 부,不:아닐 불,事:일 사,算:셈 산,上:윗 상,色:빛 색,姓:성씨 성,世:인간 세,少:적을 소,所:바 소,數:셈 수,手:손 수,市:저자 시,時:때 시,食:밥 식,植:심을 식,心:마음 심,安:편안 안,羊:양 양',
+      '7급': '男:사내 남,同:같을 동,地:땅 지,面:낯 면,目:눈 목,美:아름다울 미,無:없을 무,有:있을 유,公:공평할 공,古:옛 고,今:이제 금,入:들 입,左:왼 좌,右:오른 우,耳:귀 이,語:말씀 어,言:말씀 언,午:낮 오,育:기를 육,邑:고을 읍,衣:옷 의,自:스스로 자,字:글자 자,子:아들 자,場:마당 장,電:번개 전,前:앞 전,全:온전 전,正:바를 정,足:발 족,直:곧을 직,紙:종이 지,重:무거울 중,天:하늘 천,川:내 천,千:일천 천,村:마을 촌,草:풀 초,秋:가을 추,春:봄 춘,出:날 출,便:편할 편,平:평평할 평,下:아래 하,夏:여름 하,海:바다 해,漢:한수 한,話:말씀 화,花:꽃 화,活:살 활',
+      '6급Ⅱ': '角:뿔 각,感:느낄 감,强:강할 강,開:열 개,京:서울 경,高:높을 고,告:고할 고,果:열매 과,科:과목 과,光:빛 광,交:사귈 교,球:공 구,郡:고을 군,近:가까울 근,級:등급 급,吉:길할 길,多:많을 다,短:짧을 단,當:마땅 당,代:대신 대,對:대할 대,德:큰 덕,度:법도 도,讀:읽을 독,童:아이 동,頭:머리 두,等:무리 등,樂:풍류 악/즐길 락,路:길 로,綠:푸를 록,馬:말 마,末:끝 말,命:목숨 명,米:쌀 미,發:필 발,放:놓을 방,番:차례 번,病:병 병,服:옷 복,本:근본 본,部:떼 부,分:나눌 분,社:모일 사,産:낳을 산,殺:죽일 살,商:장사 상,相:서로 상,席:자리 석,夕:저녁 석,線:줄 선,船:배 선,雪:눈 설,省:살필 성,成:이룰 성,消:사라질 소,速:빠를 속,孫:손자 손,首:머리 수,受:받을 수,樹:나무 수,勝:이길 승,始:처음 시,式:법 식,信:믿을 신,神:귀신 신,身:몸 신,新:새 신,弱:약할 약,陽:볕 양,漁:고기잡을 어,魚:고기 어,業:업 업,英:꽃부리 영,永:길 영,禮:예도 례',
+      '6급': '例:법식 례,勞:일할 로,流:흐를 류,夜:밤 야,藥:약 약,野:들 야,用:쓸 용,勇:날랠 용,友:벗 우,雨:비 우,牛:소 우,雲:구름 운,運:움직일 운,遠:멀 원,園:동산 원,元:으뜸 원,油:기름 유,由:말미암을 유,音:소리 음,銀:은 은,飲:마실 음,醫:의원 의,意:뜻 의,已:이미 이,利:이로울 이,作:지을 작,才:재주 재,戰:싸움 전,典:법 전,調:고를 조,祖:조상 조,朝:아침 조,早:이를 조,族:겨레 족,種:씨 종,主:주인 주,晝:낮 주,住:살 주,注:부을 주,集:모을 집,着:붙을 착,窗:창문 창,體:몸 체,最:가장 최,台:별 태,通:통할 통,特:특별할 특,表:겉 표,風:바람 풍,豐:풍년 풍,必:반드시 필,形:모양 형,號:이름 호,和:화목할 화,休:쉴 휴,孝:효도 효,後:뒤 후,黑:검을 흑,希:바랄 희,現:나타날 현,幸:다행 행,行:다닐 행,合:합할 합,向:향할 향,化:될 화,黃:누를 황,會:모일 회,計:셀 계,界:지경 계,苦:쓸 고,功:공 공,共:함께 공,課:공부할 과,觀:볼 관,區:구분할 구',
+      '5급Ⅱ': '加:더할 가,假:거짓 가,價:값 가,各:각각 각,建:세울 건,結:맺을 결,輕:가벼울 경,景:볕 경,敬:공경 경,競:다툴 경,經:지날 경,故:옛 고,曲:굽을 곡,穀:곡식 곡,谷:골 곡,困:곤할 곤,骨:뼈 골,舊:옛 구,究:연구할 구,具:갖출 구,救:구원할 구,句:글귀 구,局:판 국,貴:귀할 귀,規:법 규,給:줄 급,器:그릇 기,技:재주 기,基:터 기,期:기약할 기,旗:기 기,紀:벼리 기,暖:따뜻할 난,難:어려울 난,冷:찰 랭,念:생각 념,努:힘쓸 노,能:능할 능,達:통달할 달,團:둥글 단,談:말씀 담,待:기다릴 대,隊:무리 대,圖:그림 도,獨:홀로 독,毒:독 독,得:얻을 득,燈:등 등,落:떨어질 락,量:헤아릴 량,旅:나그네 려,歷:지낼 력,練:익힐 련,領:거느릴 령,令:명령 령,料:헤아릴 료,類:무리 류,陸:뭍 륙,輪:바퀴 륜,律:법칙 률,李:오얏 리,理:다스릴 리,望:바랄 망,亡:망할 망,買:살 매,賣:팔 매,麥:보리 맥,免:면할 면,毛:털 모,務:힘쓸 무,武:굳셀 무,未:아닐 미,倍:곱 배,法:법 법,變:변할 변,兵:군사 병,保:지킬 보,報:갚을 보,福:복 복,復:회복할 복,飛:날 비,比:견줄 비,鼻:코 비,備:갖출 비,非:아닐 비,氷:얼음 빙,士:선비 사,使:하여금 사,史:역사 사,謝:사례할 사,散:흩을 산,賞:상줄 상,常:항상 상,想:생각 상,選:가릴 선,善:착할 선,說:말씀 설,設:베풀 설,性:성품 성,誠:정성 성',
+      '5급': '聲:소리 성,星:별 성,盛:성할 성,細:가늘 세,稅:세금 세,勢:기세 세,素:본디 소,送:보낼 송,守:지킬 수,收:거둘 수,修:닦을 수,宿:잘 숙,順:순할 순,術:재주 술,習:익힐 습,承:이을 승,視:볼 시,示:보일 시,詩:시 시,試:시험 시,實:열매 실,失:잃을 실,愛:사랑 애,約:맺을 약,逆:거스를 역,演:펼 연,煙:연기 연,熱:더울 열,榮:영화 영,營:경영할 영,泳:헤엄칠 영,藝:재주 예,預:미리 예,完:완전할 완,要:요긴할 요,浴:목욕할 욕,容:얼굴 용,原:근원 원,願:원할 원,委:맡길 위,位:자리 위,衛:지킬 위,遊:놀 유,肉:고기 육,義:옳을 의,議:의논할 의,移:옮길 이,益:더할 익,印:도장 인,因:인할 인,認:알 인,再:두 재,財:재물 재,在:있을 재,貯:쌓을 저,適:맞을 적,敵:원수 적,赤:붉을 적,節:마디 절,絶:끊을 절,店:가게 점,靜:고요할 정,情:뜻 정,定:정할 정,製:지을 제,際:사이 제,提:끌 제,題:제목 제,助:도울 조,造:지을 조,卒:마칠 졸,宗:마루 종,坐:앉을 좌,罪:허물 죄,州:고을 주,準:준할 준,增:더할 증,證:증거 증,至:이를 지,指:가리킬 지,志:뜻 지,質:바탕 질,執:잡을 집,參:참여할 참,責:꾸짖을 책,處:곳 처,鐵:쇠 철,晴:갤 청,招:부를 초,初:처음 초,總:거느릴 총,治:다스릴 치,則:법칙 칙,親:친할 친,他:다를 타,太:클 태,評:평할 평,品:물건 품,皮:가죽 피,筆:붓 필',
+      '4급Ⅱ': '街:거리 가,可:옳을 가,閣:누각 각,覺:깨달을 각,干:방패 간,看:볼 간,減:덜 감,甘:달 감,甲:갑옷 갑,降:내릴 강,講:익힐 강,個:낱 개,改:고칠 개,皆:다 개,客:손 객,巨:클 거,居:살 거,去:갈 거,擧:들 거,健:굳셀 건,件:사건 건,檢:검사할 검,格:격식 격,決:결단할 결,潔:깨끗할 결,更:고칠 경,鏡:거울 경,警:경계할 경,慶:경사 경,溪:시내 계,係:맬 계,季:철 계,戒:경계할 계,繼:이을 계,庫:곳집 고,固:굳을 고,考:생각할 고,孤:외로울 고,過:지날 과,官:벼슬 관,管:대롱 관,關:빗장 관,廣:넓을 광,橋:다리 교,久:오랠 구,求:구할 구,構:얽을 구,群:무리 군,權:권세 권,卷:책 권,歸:돌아갈 귀,均:고를 균,極:다할 극,勤:부지런할 근,根:뿌리 근,禁:금할 금,急:급할 급,及:미칠 급,寄:부칠 기,己:몸 기,奇:기이할 기,起:일어날 기,旣:이미 기,納:들일 납,寧:편안 녕,怒:성낼 노,腦:뇌 뇌,但:다만 단,單:홑 단,段:조각 단,斷:끊을 단,擔:멜 담,堂:집 당,黨:무리 당,帶:띠 대,導:인도할 도,徒:무리 도,倒:넘어질 도,都:도읍 도,島:섬 도,登:오를 등,略:간략할 략,良:어질 량,兩:두 량,凉:서늘할 량,連:이을 련,列:벌일 렬,烈:세찰 렬,齡:나이 령,靈:신령 령,論:논할 론,留:머무를 류,倫:인륜 륜,柳:버들 류,麗:고울 려,勵:힘쓸 려,裏:속 리,離:떠날 리,滿:찰 만,慢:게으를 만,鳴:울 명,滅:멸할 멸,盲:눈멀 맹,模:본뜰 모,暮:저물 모,某:아무 모,牧:칠 목,夢:꿈 몽,茂:우거질 무,貿:바꿀 무,墓:무덤 묘,妙:묘할 묘,密:빽빽할 밀,博:넓을 박,反:돌이킬 반,半:반 반,飯:밥 반,房:방 방,防:막을 방,訪:찾을 방,配:짝 배,拜:절 배,背:등 배,伯:맏 백,犯:범할 범,凡:무릇 범,別:다를 별,並:아우를 병,步:걸음 보,補:기울 보,普:널리 보,副:버금 부,婦:며느리 부,富:부자 부,府:마을 부,負:질 부,粉:가루 분,佛:부처 불,費:쓸 비,貧:가난할 빈,辭:말씀 사,私:사사 사,師:스승 사,思:생각 사,死:죽을 사,寫:베낄 사,司:맡을 사,似:같을 사,捨:버릴 사,寺:절 사,酸:실 산,傷:다칠 상,像:모양 상,狀:형상 상,床:평상 상,索:찾을 색,序:차례 서,書:글 서,暑:더울 서,石:돌 석,惜:아낄 석,析:쪼갤 석,鮮:고울 선,宣:베풀 선,舌:혀 설,城:재 성,聖:성인 성,洗:씻을 세,歲:해 세,訴:호소할 소,笑:웃을 소,燒:살을 소,松:소나무 송,俗:풍속 속,續:이을 속,屬:무리 속,損:덜 손,授:줄 수,壽:목숨 수,純:순수할 순,拾:주울 습,乘:탈 승,矢:화살 시,是:옳을 시,識:알 식,臣:신하 신,審:살필 심,深:깊을 심,兒:아이 아,雅:맑을 아,惡:악할 악,案:책상 안,眼:눈 안,暗:어두울 암,壓:누를 압,養:기를 양,讓:사양할 양,樣:모양 양,億:억 억,嚴:엄할 엄,與:줄 여,餘:남을 여,如:같을 여,役:부릴 역,易:바꿀 역,延:끌 연,燃:탈 연,軟:연할 연,鹽:소금 염,影:그림자 영,誤:그르칠 오,屋:집 옥,玉:구슬 옥,溫:따뜻할 온,往:갈 왕,畏:두려워할 외,曜:빛날 요,庸:떳떳할 용,遇:만날 우,優:넉넉할 우,云:이를 운,圓:둥글 원,危:위태할 위,威:위엄 위,偉:클 위,僞:거짓 위,乳:젖 유,幼:어릴 유,遺:남길 유,閏:윤달 윤,恩:은혜 은,應:응할 응,依:의지할 의,疑:의심할 의,異:다를 이,翼:날개 익,引:끌 인,忍:참을 인,逸:편안할 일,任:맡길 임,資:재물 자,者:놈 자,姿:모양 자,昨:어제 작,殘:남을 잔,將:장수 장,壯:장할 장,章:글 장,裝:꾸밀 장,藏:감출 장',
+      '4급': '災:재앙 재,爭:다툴 쟁,低:낮을 저,著:나타낼 저,績:길쌈 적,積:쌓을 적,專:오로지 전,轉:구를 전,傳:전할 전,展:펼 전,折:꺾을 절,占:차지할 점,點:점 점,精:정할 정,政:정사 정,停:머무를 정,整:가지런할 정,程:한도 정,頂:정수리 정,除:덜 제,祭:제사 제,制:절제할 제,濟:건널 제,帝:임금 제,條:가지 조,照:비출 조,組:짤 조,潮:조수 조,存:있을 존,尊:높을 존,終:마칠 종,從:좇을 종,周:두루 주,宙:집 주,酒:술 주,竹:대 죽,衆:무리 중,即:곧 즉,贈:줄 증,智:지혜 지,持:가질 지,支:지탱할 지,止:그칠 지,進:나아갈 진,眞:참 진,盡:다할 진,振:떨칠 진,陣:진칠 진,輯:모을 집,徵:부를 징,差:다를 차,次:버금 차,借:빌릴 차,讚:기릴 찬,創:비롯할 창,唱:부를 창,倉:곳집 창,菜:나물 채,採:캘 채,策:꾀 책,尺:자 척,淸:맑을 청,請:청할 청,聽:들을 청,替:바꿀 체,礎:주춧돌 초,促:재촉할 촉,聰:귀 밝을 총,推:밀 추,追:쫓을 추,祝:빌 축,築:쌓을 축,畜:기를 축,忠:충성 충,充:채울 충,取:취할 취,趣:뜻 취,側:곁 측,測:잴 측,層:층 층,置:둘 치,致:이를 치,齒:이 치,値:값 치,針:바늘 침,侵:침노할 침,稱:일컬을 칭,快:쾌할 쾌,濁:흐릴 탁,炭:숯 탄,脫:벗을 탈,探:찾을 탐,宅:집 택,討:칠 토,統:거느릴 통,痛:아플 통,退:물러날 퇴,投:던질 투,判:판단할 판,版:판목 판,敗:패할 패,篇:책 편,編:엮을 편,坪:평 평,閉:닫을 폐,肺:허파 폐,包:쌀 포,布:베 포,抱:안을 포,暴:사나울 폭,票:표 표,標:표할 표,避:피할 피,疲:지칠 피,被:입을 피,畢:마칠 필,限:한정할 한,寒:찰 한,割:벨 할,含:머금을 함,航:배 항,項:목 항,害:해칠 해,解:풀 해,核:씨 핵,險:험할 험,革:가죽 혁,賢:어질 현,縣:고을 현,顯:나타날 현,血:피 혈,協:화합할 협,型:모형 형,刑:형벌 형,惠:은혜 혜,護:지킬 호,好:좋을 호,湖:호수 호,呼:부를 호,婚:혼인 혼,混:섞을 혼,紅:붉을 홍,貨:재화 화,確:굳을 확,擴:넓힐 확,歡:기쁠 환,環:고리 환,換:바꿀 환,皇:임금 황,回:돌 회,劃:그을 획,獲:얻을 획,橫:가로 횡,效:본받을 효,厚:두터울 후,候:기후 후,訓:가르칠 훈,興:일 흥,喜:기쁠 희,戲:놀이 희,佳:아름다울 가,稼:심을 가,刻:새길 각,幹:줄기 간,簡:대쪽 간,渴:목마를 갈,監:볼 감,康:편안 강,鋼:강철 강,槪:대개 개,蓋:덮을 개,距:떨어질 거,拒:막을 거,乾:하늘 건,傑:뛰어날 걸,劍:칼 검,激:격할 격,擊:칠 격,見:볼 견,堅:굳을 견,犬:개 견,缺:이지러질 결,兼:겸할 겸,傾:기울 경,耕:밭 갈 경,境:지경 경,硬:굳을 경,徑:지름길 경,階:섬돌 계,啓:열 계,鼓:북 고,顧:돌아볼 고,哭:울 곡,昆:형 곤,恐:두려워할 공,攻:칠 공,供:이바지할 공,貢:바칠 공,誇:자랑할 과,貫:꿸 관,慣:익숙할 관,寬:너그러울 관,礦:쇠돌 광,巧:공교 교,郊:성밖 교,狗:개 구,溝:도랑 구,丘:언덕 구,菊:국화 국,君:임금 군,屈:굽힐 굴,窮:다할 궁,宮:집 궁,劇:심할 극,筋:힘줄 근,謹:삼갈 근,琴:거문고 금,祈:빌 기,棄:버릴 기,騎:말 탈 기,機:틀 기,緊:긴할 긴,奈:어찌 나,卵:알 란,濫:넘칠 람,朗:밝을 랑,耐:견딜 내,奴:종 노,錄:기록할 록,濃:짙을 농,累:포갤 루,凌:업신여길 능,茶:차 다,丹:붉을 단,端:끝 단,淡:맑을 담,膽:쓸개 담,踏:밟을 답,貸:빌릴 대,挑:돋울 도,途:길 도,塗:칠할 도,逃:달아날 도,督:살필 독,豚:돼지 돈,突:갑자기 돌,銅:구리 동,豆:콩 두,鈍:무딜 둔,騰:오를 등'
+    };
+
+    // 8급 50자 상세 정보 (부수, 총획, 대표 활용 단어)
+    const LEVEL8_DETAILS = {
+      '校': { radical: '木', strokes: 10, words: ['學校(학교)', '校長(교장)'] },
+      '敎': { radical: '攴', strokes: 11, words: ['敎育(교육)', '敎室(교실)'] },
+      '九': { radical: '乙', strokes: 2, words: ['九月(구월)', '九十(구십)'] },
+      '國': { radical: '囗', strokes: 11, words: ['韓國(한국)', '國語(국어)'] },
+      '軍': { radical: '車', strokes: 9, words: ['軍人(군인)', '國軍(국군)'] },
+      '金': { radical: '金', strokes: 8, words: ['黃金(황금)', '金曜日(금요일)'] },
+      '南': { radical: '十', strokes: 9, words: ['南山(남산)', '南北(남북)'] },
+      '女': { radical: '女', strokes: 3, words: ['女子(여자)', '男女(남녀)'] },
+      '年': { radical: '干', strokes: 6, words: ['新年(신년)', '今年(금년)'] },
+      '大': { radical: '大', strokes: 3, words: ['大學(대학)', '大人(대인)'] },
+      '東': { radical: '木', strokes: 8, words: ['東海(동해)', '東西(동서)'] },
+      '六': { radical: '八', strokes: 4, words: ['六月(유월)', '六十(육십)'] },
+      '萬': { radical: '艸', strokes: 13, words: ['萬歲(만세)', '百萬(백만)'] },
+      '母': { radical: '毋', strokes: 5, words: ['父母(부모)', '母校(모교)'] },
+      '木': { radical: '木', strokes: 4, words: ['樹木(수목)', '木曜日(목요일)'] },
+      '門': { radical: '門', strokes: 8, words: ['大門(대문)', '校門(교문)'] },
+      '民': { radical: '氏', strokes: 5, words: ['國民(국민)', '市民(시민)'] },
+      '白': { radical: '白', strokes: 5, words: ['白紙(백지)', '白色(백색)'] },
+      '父': { radical: '父', strokes: 4, words: ['父母(부모)', '父子(부자)'] },
+      '北': { radical: '匕', strokes: 5, words: ['北方(북방)', '南北(남북)'] },
+      '四': { radical: '囗', strokes: 5, words: ['四月(사월)', '四季(사계)'] },
+      '山': { radical: '山', strokes: 3, words: ['江山(강산)', '山水(산수)'] },
+      '三': { radical: '一', strokes: 3, words: ['三角(삼각)', '三月(삼월)'] },
+      '生': { radical: '生', strokes: 5, words: ['學生(학생)', '生日(생일)'] },
+      '西': { radical: '襾', strokes: 6, words: ['西海(서해)', '西洋(서양)'] },
+      '先': { radical: '儿', strokes: 6, words: ['先生(선생)', '先祖(선조)'] },
+      '小': { radical: '小', strokes: 3, words: ['大小(대소)', '小國(소국)'] },
+      '水': { radical: '水', strokes: 4, words: ['山水(산수)', '水曜日(수요일)'] },
+      '室': { radical: '宀', strokes: 9, words: ['敎室(교실)', '室內(실내)'] },
+      '十': { radical: '十', strokes: 2, words: ['十月(시월)', '十分(십분)'] },
+      '五': { radical: '二', strokes: 4, words: ['五月(오월)', '五十(오십)'] },
+      '王': { radical: '玉', strokes: 4, words: ['國王(국왕)', '王子(왕자)'] },
+      '外': { radical: '夕', strokes: 5, words: ['外國(외국)', '外出(외출)'] },
+      '月': { radical: '月', strokes: 4, words: ['日月(일월)', '月曜日(월요일)'] },
+      '二': { radical: '二', strokes: 2, words: ['二月(이월)', '二十(이십)'] },
+      '人': { radical: '人', strokes: 2, words: ['人間(인간)', '人口(인구)'] },
+      '一': { radical: '一', strokes: 1, words: ['一日(일일)', '統一(통일)'] },
+      '日': { radical: '日', strokes: 4, words: ['毎日(매일)', '生日(생일)'] },
+      '長': { radical: '長', strokes: 8, words: ['校長(교장)', '長短(장단)'] },
+      '弟': { radical: '弓', strokes: 7, words: ['兄弟(형제)', '弟子(제자)'] },
+      '中': { radical: '丨', strokes: 4, words: ['中心(중심)', '中學(중학)'] },
+      '靑': { radical: '靑', strokes: 8, words: ['靑年(청년)', '靑山(청산)'] },
+      '寸': { radical: '寸', strokes: 3, words: ['一寸(일촌)', '寸鐵(촌철)'] },
+      '七': { radical: '一', strokes: 2, words: ['七月(칠월)', '七十(칠십)'] },
+      '土': { radical: '土', strokes: 3, words: ['國土(국토)', '土曜日(토요일)'] },
+      '八': { radical: '八', strokes: 2, words: ['八月(팔월)', '八十(팔십)'] },
+      '學': { radical: '子', strokes: 16, words: ['學校(학교)', '學生(학생)'] },
+      '韓': { radical: '韋', strokes: 17, words: ['韓國(한국)', '韓服(한복)'] },
+      '兄': { radical: '儿', strokes: 5, words: ['兄弟(형제)', '兄님(형님)'] },
+      '火': { radical: '火', strokes: 4, words: ['火山(화산)', '火曜日(화요일)'] }
+    };
+
+    // 한국어 한자 이체자 → hanzi-writer-data 호환 매핑
+    const VARIANT_MAP = {
+      '敎': '教', '靑': '青', '淸': '清', '溫': '温', '眞': '真', '產': '産',
+      '衆': '眾', '研': '硏', '稅': '税', '說': '説', '內': '内', '卽': '即',
+      '黑': '黒', '黃': '黄', '戶': '户', '歷': '曆', '龜': '龟', '爲': '為',
+      '錄': '録', '綠': '緑', '强': '強', '變': '変', '關': '関', '廣': '広',
+      '應': '応', '獨': '独', '樂': '楽', '體': '体', '禮': '礼', '萬': '万',
+      '學': '学', '國': '国', '圓': '円', '團': '団', '實': '実', '寫': '写',
+      '對': '対', '發': '発', '聲': '声', '舊': '旧', '號': '号', '觀': '観',
+      '證': '証', '讀': '読', '賣': '売', '轉': '転', '醫': '医', '鐵': '鉄',
+      '勞': '労', '覺': '覚'
+    };
+
+    function parseDefaultCompactData() {
+      const list = [];
+      const seen = new Set();
+      Object.entries(DEFAULT_COMPACT_DATA).forEach(([level, raw]) => {
+        raw.split(',').forEach(token => {
+          const idx = token.indexOf(':');
+          if (idx === -1) return;
+          const char = token.slice(0, idx).trim();
+          const huneum = token.slice(idx + 1).trim();
+          if (!char || seen.has(char)) return;
+          seen.add(char);
+          const det = LEVEL8_DETAILS[char] || {};
+          list.push({
+            char,
+            level,
+            huneum,
+            radical: det.radical || '',
+            strokes: det.strokes || '',
+            words: det.words ? det.words.slice() : []
+          });
+        });
+      });
+      return list;
+    }
+
+    /*************************************************************************
+     * 3. 상태 및 localStorage 관리
+     *************************************************************************/
+    const LS_KEYS = {
+      db: 'hh_db_v2',
+      known: 'hh_known_v2',
+      confused: 'hh_confused_v2',
+      today: 'hh_today_v2',
+      lastStart: 'hh_last_start_v2',
+      apiKey: 'hh_gemini_key_v2',
+      aiCache: 'hh_ai_cache_v2'
+    };
+
+    function safeGet(k, fb) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('LS full/err', e); }
+    }
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const state = {
+      db: (() => {
+        const saved = safeGet(LS_KEYS.db, null);
+        return (Array.isArray(saved) && saved.length > 0) ? saved : parseDefaultCompactData();
+      })(),
+      knownSet: new Set(safeGet(LS_KEYS.known, [])),
+      confusedSet: new Set(safeGet(LS_KEYS.confused, [])),
+      todayMap: safeGet(LS_KEYS.today, {}),
+      aiCache: safeGet(LS_KEYS.aiCache, {}),
+      apiKey: (() => { try { return localStorage.getItem(LS_KEYS.apiKey) || ''; } catch { return ''; } })(),
+
+      activeTab: 'study',
+      selectedLevel: '8급', // 'all' or level id
+      studyStatusFilter: 'all',
+      studyQueue: [],
+      studyIndex: 0,
+      hideMeaning: false,
+
+      writerMode: 'demo',
+      writer: null,
+      charData: null,
+      totalStrokes: 0,
+      currentStrokeIdx: 0,
+      practiceStrokeIdx: 0,
+      practiceAwaitingNext: false,
+      isAnimating: false,
+      useFreeCanvas: false,
+      freePaths: [],
+      freeCurrentPath: null,
+      freeDrawing: false,
+      freeCount: 0,
+
+      quizQuestions: [],
+      quizCurrent: 0,
+      quizScore: 0,
+      quizWrong: [],
+      quizAnswered: false,
+
+      printTarget: 'level',
+      printCustomSet: new Set(),
+      printCustomPage: 1,
+
+      managePage: 1,
+      parsedPreview: []
+    };
+
+    function saveDb() { safeSet(LS_KEYS.db, state.db); }
+    function getTodaySeen() {
+      const arr = state.todayMap[getTodayStr()];
+      return Array.isArray(arr) ? arr : [];
+    }
+    function markTodaySeen(char) {
+      const k = getTodayStr();
+      const s = new Set(getTodaySeen());
+      if (!s.has(char)) {
+        s.add(char);
+        state.todayMap[k] = Array.from(s);
+        safeSet(LS_KEYS.today, state.todayMap);
+        updateHeaderStats();
+      }
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function toast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = { info: 'bg-ink', success: 'bg-celadon', warn: 'bg-amberDeep', error: 'bg-seal' }[type] || 'bg-ink';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-lg transition-all duration-300 ${bg}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2300);
+    }
+
+    /*************************************************************************
+     * 4. 헤더 통계 & 급수 바 & API 키
+     *************************************************************************/
+    function updateHeaderStats() {
+      document.getElementById('statTotal').textContent = state.db.length.toLocaleString();
+      document.getElementById('statKnown').textContent = state.knownSet.size.toLocaleString();
+      document.getElementById('statConfused').textContent = state.confusedSet.size.toLocaleString();
+      document.getElementById('statToday').textContent = getTodaySeen().length.toLocaleString();
+    }
+
+    function renderLevelBars() {
+      const counts = {};
+      state.db.forEach(h => { counts[h.level] = (counts[h.level] || 0) + 1; });
+
+      const makeBtn = (id, label, cnt, target) => {
+        const active = state.selectedLevel === id;
+        const badge = target ? `<span class="opacity-75 text-[10px]">${cnt}/${target}</span>` : `<span class="opacity-75 text-[10px]">${cnt}</span>`;
+        return `<button data-lv="${id}" class="lv-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
+          active ? 'bg-seal text-white shadow-sm' : 'bg-hanji hover:bg-hanjiDark text-ink border border-borderWarm'
+        }">${label} ${badge}</button>`;
+      };
+
+      document.getElementById('baseLevelBar').innerHTML =
+        BASE_LEVELS.map(l => makeBtn(l.id, l.id, counts[l.id] || 0, l.target)).join('') +
+        makeBtn('all', '전체', state.db.length, null);
+
+      document.getElementById('extLevelBar').innerHTML =
+        EXT_LEVELS.map(l => makeBtn(l.id, l.id, counts[l.id] || 0, l.target)).join('');
+
+      document.querySelectorAll('.lv-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedLevel = btn.dataset.lv;
+          renderLevelBars();
+          rebuildStudyQueue(true);
+          if (state.activeTab === 'print') { updatePrintTitleDefault(); renderPrintPreview(); }
+          if (state.activeTab === 'manage') { state.managePage = 1; renderManageTable(); }
+        });
+      });
+    }
+
+    function updateApiUI() {
+      const has = state.apiKey.trim().length > 8;
+      const badge = document.getElementById('apiStatusBadge');
+      const dot = document.getElementById('apiStatusDot');
+      const dotM = document.getElementById('apiDotMobile');
+      const txt = document.getElementById('apiStatusText');
+      if (has) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-celadonLight text-celadon border border-celadon/30 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-celadon';
+        dotM.className = 'w-2 h-2 rounded-full bg-celadon';
+        txt.textContent = 'AI 활성';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-gray-400';
+        dotM.className = 'w-2 h-2 rounded-full bg-gray-400';
+        txt.textContent = '기본 모드';
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? 'nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-seal text-white shadow-sm'
+          : 'nav-tab px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-ink hover:bg-hanjiDark';
+      });
+      if (tab === 'print') { updatePrintTitleDefault(); renderPrintCustomGrid(); renderPrintPreview(); }
+      if (tab === 'manage') { renderManageTable(); }
+    }
+
+    /*************************************************************************
+     * 5. 학습 큐 & 획순 엔진 (Hanzi Writer + 이체자 + 자유 붓글씨 폴백)
+     *************************************************************************/
+    function getLevelFilteredDb() {
+      return state.db.filter(h => state.selectedLevel === 'all' || h.level === state.selectedLevel);
+    }
+
+    function rebuildStudyQueue(preventSameStart = true) {
+      let pool = getLevelFilteredDb();
+      if (state.studyStatusFilter === 'unseen') pool = pool.filter(h => !state.knownSet.has(h.char) && !state.confusedSet.has(h.char));
+      else if (state.studyStatusFilter === 'known') pool = pool.filter(h => state.knownSet.has(h.char));
+      else if (state.studyStatusFilter === 'confused') pool = pool.filter(h => state.confusedSet.has(h.char));
+
+      if (pool.length === 0) {
+        state.studyQueue = [];
+        state.studyIndex = 0;
+        document.getElementById('studyEmptyState').classList.remove('hidden');
+        document.getElementById('studyMainGrid').classList.add('hidden');
+        document.getElementById('studyQueueBadge').textContent = '0 / 0';
+        return;
+      }
+
+      document.getElementById('studyEmptyState').classList.add('hidden');
+      document.getElementById('studyMainGrid').classList.remove('hidden');
+
+      const lastKey = `${LS_KEYS.lastStart}_${state.selectedLevel}`;
+      const lastChar = (() => { try { return localStorage.getItem(lastKey); } catch { return null; } })();
+      let s = shuffle(pool);
+      if (preventSameStart && s.length > 1 && s[0].char === lastChar) {
+        const swap = 1 + Math.floor(Math.random() * (s.length - 1));
+        [s[0], s[swap]] = [s[swap], s[0]];
+      }
+      try { localStorage.setItem(lastKey, s[0].char); } catch {}
+      state.studyQueue = s;
+      state.studyIndex = 0;
+      loadCurrentStudyChar();
+    }
+
+    function getCurrentChar() { return state.studyQueue[state.studyIndex] || null; }
+
+    function loadCurrentStudyChar() {
+      const item = getCurrentChar();
+      if (!item) return;
+      markTodaySeen(item.char);
+
+      document.getElementById('studyQueueBadge').textContent = `${state.studyIndex + 1} / ${state.studyQueue.length}`;
+      document.getElementById('currentLevelLabel').textContent = item.level;
+      document.getElementById('infoLevelBadge').textContent = item.level;
+      document.getElementById('infoRadicalBadge').textContent = `부수: ${item.radical || 'AI 보완/수정'}`;
+      document.getElementById('infoStrokesBadge').textContent = item.strokes ? `총 ${item.strokes}획` : '총획: 미입력';
+      document.getElementById('infoCharDisplay').textContent = item.char;
+      document.getElementById('infoHunEum').textContent = item.huneum || '(훈음 미입력)';
+      document.getElementById('infoMeaningBox').style.filter = state.hideMeaning ? 'blur(7px)' : 'none';
+      document.getElementById('btnToggleMeaning').textContent = state.hideMeaning ? '훈·음 보기' : '훈·음 가리기';
+
+      const wList = document.getElementById('infoWordsList');
+      if (item.words && item.words.length > 0) {
+        wList.innerHTML = item.words.map(w => `<div class="px-3 py-1.5 rounded-lg bg-hanji border border-borderWarm text-sm font-medium hanja-kai">${w}</div>`).join('');
+      } else {
+        wList.innerHTML = `<div class="text-xs text-muted bg-hanji border border-borderWarm rounded-lg px-3 py-2">등록된 대표 단어가 없습니다. (직접 수정하거나 아래 AI 버튼으로 생성 가능)</div>`;
+      }
+
+      updateCardStatusButtons(item.char);
+      renderAiCache(item.char);
+      initWriter(item);
+    }
+
+    function updateCardStatusButtons(char) {
+      const k = state.knownSet.has(char);
+      const c = state.confusedSet.has(char);
+      document.getElementById('btnMarkKnown').className = k
+        ? 'py-2.5 rounded-xl bg-celadon text-white font-bold text-sm shadow-sm'
+        : 'py-2.5 rounded-xl border border-celadon/40 bg-white hover:bg-celadonLight text-celadon font-bold text-sm';
+      document.getElementById('btnMarkConfused').className = c
+        ? 'py-2.5 rounded-xl bg-amberDeep text-white font-bold text-sm shadow-sm'
+        : 'py-2.5 rounded-xl border border-amber-300 bg-white hover:bg-amber-50 text-amberDeep font-bold text-sm';
+      document.getElementById('infoStatusTag').textContent = k ? '외움 완료' : (c ? '헷갈림 표시됨' : '미학습');
+    }
+
+    function toggleKnown(char) {
+      if (state.knownSet.has(char)) state.knownSet.delete(char);
+      else { state.knownSet.add(char); state.confusedSet.delete(char); }
+      safeSet(LS_KEYS.known, Array.from(state.knownSet));
+      safeSet(LS_KEYS.confused, Array.from(state.confusedSet));
+      updateHeaderStats();
+      const cur = getCurrentChar();
+      if (cur && cur.char === char) updateCardStatusButtons(char);
+    }
+    function toggleConfused(char) {
+      if (state.confusedSet.has(char)) state.confusedSet.delete(char);
+      else { state.confusedSet.add(char); state.knownSet.delete(char); }
+      safeSet(LS_KEYS.known, Array.from(state.knownSet));
+      safeSet(LS_KEYS.confused, Array.from(state.confusedSet));
+      updateHeaderStats();
+      const cur = getCurrentChar();
+      if (cur && cur.char === char) updateCardStatusButtons(char);
+    }
+
+    function loadCharData(char, onOk, onErr) {
+      const cands = [char];
+      if (VARIANT_MAP[char] && VARIANT_MAP[char] !== char) cands.push(VARIANT_MAP[char]);
+      const tryIdx = (i) => {
+        if (i >= cands.length) return onErr();
+        fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(cands[i])}.json`)
+          .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+          .then(onOk)
+          .catch(() => tryIdx(i + 1));
+      };
+      tryIdx(0);
+    }
+
+    function updateStrokeUI(cur, tot, msg) {
+      document.getElementById('strokeCounterBadge').textContent = `${cur} / ${tot} 획`;
+      document.getElementById('strokeProgressFill').style.width = tot ? `${Math.round((cur / tot) * 100)}%` : '0%';
+      if (msg !== undefined) document.getElementById('strokeStatusMessage').textContent = msg;
+    }
+
+    function initWriter(item) {
+      const target = document.getElementById('hanziWriterTarget');
+      const loading = document.getElementById('writerLoading');
+      const freeCv = document.getElementById('freeCanvas');
+      const freeCtrl = document.getElementById('freeCanvasControls');
+      const bgOutline = document.getElementById('bgOutlineChar');
+
+      target.innerHTML = '';
+      state.writer = null;
+      state.isAnimating = false;
+      state.currentStrokeIdx = 0;
+      state.practiceStrokeIdx = 0;
+      state.practiceAwaitingNext = false;
+      state.useFreeCanvas = false;
+      freeCv.classList.add('hidden');
+      freeCtrl.classList.add('hidden');
+      bgOutline.textContent = item.char;
+      bgOutline.style.opacity = document.getElementById('chkShowOutline').checked ? '0.15' : '0';
+
+      document.getElementById('demoControls').classList.toggle('hidden', state.writerMode !== 'demo');
+      document.getElementById('practiceControls').classList.toggle('hidden', state.writerMode !== 'practice');
+
+      if (typeof HanziWriter === 'undefined') {
+        return activateFreeCanvas(item, '오프라인 상태여서 자유 붓글씨 따라 쓰기 모드로 전환했습니다.');
+      }
+
+      loading.classList.remove('hidden');
+      updateStrokeUI(0, item.strokes || 0, '획순 데이터를 불러오는 중...');
+      const size = Math.min(340, document.getElementById('writerStage').clientWidth || 300);
+
+      loadCharData(
+        item.char,
+        (data) => {
+          loading.classList.add('hidden');
+          const cur = getCurrentChar();
+          if (!cur || cur.char !== item.char) return;
+          state.charData = data;
+          state.totalStrokes = data.strokes.length;
+          bgOutline.style.opacity = '0';
+
+          try {
+            state.writer = HanziWriter.create(target, item.char, {
+              width: size, height: size, padding: 18,
+              strokeColor: '#1F1B18', radicalColor: '#B83227', outlineColor: '#D6CEBF',
+              drawingColor: '#1F1B18', drawingWidth: 16,
+              showOutline: document.getElementById('chkShowOutline').checked,
+              showCharacter: false, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 240,
+              charDataLoader: (ch, onLoad) => onLoad(data)
+            });
+            if (state.writerMode === 'demo') {
+              updateStrokeUI(0, state.totalStrokes, '[다음 획 그리기]를 누르면 1획씩 그려집니다.');
+            } else {
+              startPractice();
+            }
+          } catch {
+            activateFreeCanvas(item, '획순 렌더링 오류로 자유 붓글씨 모드로 전환했습니다.');
+          }
+        },
+        () => {
+          loading.classList.add('hidden');
+          activateFreeCanvas(item, '이 한자의 획순 데이터가 없어 해서체 밑그림 자유 쓰기 모드로 전환했습니다.');
+        }
+      );
+    }
+
+    function stepNextStroke() {
+      if (state.writerMode !== 'demo' || !state.writer || state.isAnimating || state.useFreeCanvas) return;
+      if (state.currentStrokeIdx >= state.totalStrokes) {
+        return updateStrokeUI(state.totalStrokes, state.totalStrokes, '모든 획 완료! [처음부터]로 다시 볼 수 있습니다.');
+      }
+      state.isAnimating = true;
+      const idx = state.currentStrokeIdx;
+      state.writer.animateStroke(idx, {
+        onComplete: () => {
+          state.currentStrokeIdx = idx + 1;
+          state.isAnimating = false;
+          updateStrokeUI(
+            state.currentStrokeIdx, state.totalStrokes,
+            state.currentStrokeIdx >= state.totalStrokes ? '모든 획을 다 그렸습니다!' : `${state.currentStrokeIdx}획 완료. 다음 버튼을 누르세요.`
+          );
+        }
+      });
+    }
+
+    function stepPrevStroke() {
+      if (state.writerMode !== 'demo' || !state.writer || state.isAnimating || state.currentStrokeIdx <= 0) return;
+      state.currentStrokeIdx -= 1;
+      const item = getCurrentChar();
+      if (item && state.charData) {
+        const target = document.getElementById('hanziWriterTarget');
+        const size = Math.min(340, document.getElementById('writerStage').clientWidth || 300);
+        target.innerHTML = '';
+        state.writer = HanziWriter.create(target, item.char, {
+          width: size, height: size, padding: 18,
+          strokeColor: '#1F1B18', outlineColor: '#D6CEBF',
+          showOutline: document.getElementById('chkShowOutline').checked,
+          showCharacter: false,
+          charDataLoader: (ch, onLoad) => onLoad(state.charData)
+        });
+        for (let i = 0; i < state.currentStrokeIdx; i++) {
+          state.writer.animateStroke(i, { strokeAnimationSpeed: 60 });
+        }
+      }
+      updateStrokeUI(state.currentStrokeIdx, state.totalStrokes, `${state.currentStrokeIdx}획으로 되돌렸습니다.`);
+    }
+
+    function startPractice(startNum = 0) {
+      if (!state.writer) return;
+      const btn = document.getElementById('btnPracticeNextStroke');
+      state.practiceStrokeIdx = startNum;
+      state.practiceAwaitingNext = false;
+      btn.disabled = true;
+      btn.classList.remove('pulse-next');
+      btn.textContent = `${startNum + 1}획을 써 주세요`;
+      updateStrokeUI(startNum, state.totalStrokes, `${startNum + 1}획을 직접 따라 써 보세요.`);
+
+      state.writer.quiz({
+        quizStartStrokeNum: startNum,
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onMistake: () => updateStrokeUI(state.practiceStrokeIdx, state.totalStrokes, '방향·위치를 다시 확인해 보세요. [힌트 보기]를 눌러도 좋아요.'),
+        onCorrectStroke: (sd) => {
+          const done = sd.strokeNum + 1;
+          state.practiceStrokeIdx = done;
+          if (done >= state.totalStrokes) {
+            btn.disabled = true;
+            btn.classList.remove('pulse-next');
+            btn.textContent = '모든 획 완성!';
+            return updateStrokeUI(state.totalStrokes, state.totalStrokes, '훌륭합니다! 모든 획을 정확히 썼습니다.');
+          }
+          state.practiceAwaitingNext = true;
+          state.writer.cancelQuiz();
+          btn.disabled = false;
+          btn.classList.add('pulse-next');
+          btn.textContent = `다음 획 쓰기 (${done + 1} / ${state.totalStrokes}획)`;
+          updateStrokeUI(done, state.totalStrokes, `${done}획 성공! [다음 획 쓰기] 버튼을 눌러 주세요.`);
+        }
+      });
+    }
+
+    function activateFreeCanvas(item, reason) {
+      state.useFreeCanvas = true;
+      state.freeCount = 0;
+      document.getElementById('hanziWriterTarget').innerHTML = '';
+      document.getElementById('demoControls').classList.add('hidden');
+      document.getElementById('practiceControls').classList.add('hidden');
+      document.getElementById('freeCanvasControls').classList.remove('hidden');
+      document.getElementById('freeFallbackReason').textContent = reason;
+      const bg = document.getElementById('bgOutlineChar');
+      bg.textContent = item.char;
+      bg.style.opacity = document.getElementById('chkShowOutline').checked ? '0.18' : '0';
+
+      const cv = document.getElementById('freeCanvas');
+      cv.classList.remove('hidden');
+      const r = document.getElementById('writerStage').getBoundingClientRect();
+      cv.width = r.width || 320; cv.height = r.height || 320;
+      state.freePaths = [];
+      redrawFreeCanvas();
+      updateStrokeUI(0, item.strokes || 0, '자유 붓글씨 따라 쓰기 모드');
+    }
+
+    function redrawFreeCanvas() {
+      const cv = document.getElementById('freeCanvas');
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1F1B18';
+      state.freePaths.forEach(p => {
+        if (p.points.length < 2) return;
+        ctx.lineWidth = p.size;
+        ctx.beginPath();
+        ctx.moveTo(p.points[0].x, p.points[0].y);
+        for (let i = 1; i < p.points.length; i++) ctx.lineTo(p.points[i].x, p.points[i].y);
+        ctx.stroke();
+      });
+    }
+
+    /*************************************************************************
+     * 6. Gemini 2.5 Flash AI 호출 (단건 & 일괄 보완)
+     *************************************************************************/
+    function renderAiCache(char) {
+      const box = document.getElementById('aiResultBox');
+      const c = state.aiCache[char];
+      if (c && (c.mnemonic || c.words)) {
+        box.textContent = [c.mnemonic && `[연상 암기법]\n${c.mnemonic}`, c.words && `[활용 단어·예문]\n${c.words}`].filter(Boolean).join('\n\n');
+        box.classList.remove('text-muted'); box.classList.add('text-ink');
+      } else {
+        box.textContent = '상단에 Gemini API 키를 입력하면 연상 암기법과 추가 단어·예문을 생성할 수 있습니다.';
+        box.classList.add('text-muted'); box.classList.remove('text-ink');
+      }
+    }
+
+    async function callGeminiText(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+    }
+
+    async function runSingleAi(mode) {
+      const item = getCurrentChar();
+      if (!item) return;
+      if (!state.apiKey.trim()) return toast('상단에 Gemini API 키를 먼저 저장해 주세요.', 'warn');
+      document.getElementById('aiResultBox').textContent = 'Gemini AI 생성 중...';
+      const prompt = mode === 'mnemonic'
+        ? `한자 '${item.char}' (${item.huneum})를 오래 기억할 수 있는 재치 있는 연상 암기법을 3줄 이내로 알려줘.`
+        : `한자 '${item.char}' (${item.huneum})의 실생활 활용 단어 3개와 각 짧은 예문 1개씩 알려줘.`;
+      try {
+        const text = await callGeminiText(prompt);
+        if (!state.aiCache[item.char]) state.aiCache[item.char] = {};
+        state.aiCache[item.char][mode] = text;
+        safeSet(LS_KEYS.aiCache, state.aiCache);
+        renderAiCache(item.char);
+        toast('AI 생성 완료!', 'success');
+      } catch (e) {
+        document.getElementById('aiResultBox').textContent = `오류: ${e.message}`;
+        toast('AI 요청 실패', 'error');
+      }
+    }
+
+    async function runAiBatchEnrich() {
+      if (!state.apiKey.trim()) return toast('상단에 Gemini API 키를 먼저 저장해 주세요.', 'warn');
+      const targets = getLevelFilteredDb().filter(h => !h.radical || !h.strokes || !h.words || h.words.length === 0).slice(0, 15);
+      if (targets.length === 0) return toast('현재 급수에 보완할 빈 항목이 없습니다.', 'info');
+      toast(`${targets.length}자 AI 일괄 보완 요청 중...`, 'info');
+      const listStr = targets.map(t => `${t.char}(${t.huneum})`).join(', ');
+      const prompt = `다음 한자들의 부수, 총획, 대표 활용 단어 2개를 JSON 배열로만 답해줘(마크다운 금지).
+형식: [{"char":"字","huneum":"글자 자","radical":"子","strokes":6,"words":["漢字(한자)","文字(문자)"]}]
+대상: ${listStr}`;
+      try {
+        const raw = await callGeminiText(prompt);
+        const clean = raw.replace(/```json|```/g, '').trim();
+        const arr = JSON.parse(clean);
+        if (!Array.isArray(arr)) throw new Error('응답 형식 오류');
+        let updated = 0;
+        arr.forEach(row => {
+          const found = state.db.find(x => x.char === row.char);
+          if (found) {
+            if (!found.huneum && row.huneum) found.huneum = row.huneum;
+            if (!found.radical && row.radical) found.radical = row.radical;
+            if (!found.strokes && row.strokes) found.strokes = Number(row.strokes) || '';
+            if ((!found.words || found.words.length === 0) && Array.isArray(row.words)) found.words = row.words;
+            updated++;
+          }
+        });
+        saveDb();
+        renderManageTable();
+        toast(`${updated}자 보완 완료!`, 'success');
+      } catch (e) {
+        toast(`AI 일괄 보완 실패: ${e.message}`, 'error');
+      }
+    }
+
+    /*************************************************************************
+     * 7. 퀴즈 엔진
+     *************************************************************************/
+    function startQuiz(overridePool = null) {
+      let pool = overridePool;
+      if (!pool) {
+        const scope = document.getElementById('quizScopeSelect').value;
+        if (scope === 'all') pool = state.db;
+        else if (scope === 'confused') pool = state.db.filter(h => state.confusedSet.has(h.char));
+        else if (scope === 'today') { const s = new Set(getTodaySeen()); pool = state.db.filter(h => s.has(h.char)); }
+        else pool = getLevelFilteredDb();
+      }
+      if (pool.length < 2) return toast('출제할 한자가 2자 이상 필요합니다.', 'warn');
+      const limit = Math.min(pool.length, Number(document.getElementById('quizCountSelect').value) || 10);
+      const qType = document.getElementById('quizTypeSelect').value;
+      state.quizQuestions = shuffle(pool).slice(0, limit).map(item => {
+        const type = qType === 'mixed' ? (Math.random() < 0.5 ? 'charToMeaning' : 'meaningToChar') : qType;
+        const opts = shuffle([item, ...shuffle(state.db.filter(x => x.char !== item.char)).slice(0, 3)]);
+        return { item, type, opts };
+      });
+      state.quizCurrent = 0; state.quizScore = 0; state.quizWrong = [];
+      document.getElementById('quizSetupCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = state.quizQuestions[state.quizCurrent];
+      const tot = state.quizQuestions.length;
+      state.quizAnswered = false;
+      document.getElementById('quizProgressLabel').textContent = `${state.quizCurrent + 1} / ${tot}`;
+      document.getElementById('quizScoreLive').textContent = `정답 ${state.quizScore}개`;
+      document.getElementById('quizProgressBar').style.width = `${Math.round(((state.quizCurrent + 1) / tot) * 100)}%`;
+      document.getElementById('quizFeedbackBox').classList.add('hidden');
+      document.getElementById('btnNextQuizQuestion').classList.add('hidden');
+
+      const p = document.getElementById('quizPromptBox');
+      const g = document.getElementById('quizOptionsGrid');
+      if (q.type === 'charToMeaning') {
+        p.innerHTML = `<div class="text-xs text-muted mb-2">다음 한자의 훈·음은?</div><div class="hanja-kai text-7xl">${q.item.char}</div>`;
+        g.innerHTML = q.opts.map(o => `<button data-a="${o.char}" class="q-opt py-4 rounded-xl bg-white border-2 border-borderWarm font-bold text-base hover:bg-hanji">${o.huneum}</button>`).join('');
+      } else {
+        p.innerHTML = `<div class="text-xs text-muted mb-2">다음 훈·음에 맞는 한자는?</div><div class="text-3xl font-extrabold text-ink">${q.item.huneum}</div>`;
+        g.innerHTML = q.opts.map(o => `<button data-a="${o.char}" class="q-opt py-4 rounded-xl bg-white border-2 border-borderWarm hanja-kai text-4xl hover:bg-hanji">${o.char}</button>`).join('');
+      }
+      g.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const ok = b.dataset.a === q.item.char;
+        g.querySelectorAll('.q-opt').forEach(x => {
+          x.disabled = true;
+          if (x.dataset.a === q.item.char) x.classList.add('border-celadon', 'bg-celadonLight', 'text-celadon');
+        });
+        const fb = document.getElementById('quizFeedbackBox');
+        fb.classList.remove('hidden');
+        if (ok) {
+          state.quizScore++;
+          fb.className = 'rounded-xl p-3.5 mb-4 border border-celadon/40 bg-celadonLight text-sm';
+          fb.innerHTML = `<strong class="text-celadon">정답!</strong> <span class="hanja-kai text-lg font-bold">${q.item.char}</span> — ${q.item.huneum}`;
+        } else {
+          b.classList.add('border-seal', 'bg-red-50', 'text-seal');
+          state.quizWrong.push(q.item);
+          if (document.getElementById('chkQuizAutoConfuse').checked) {
+            state.confusedSet.add(q.item.char); state.knownSet.delete(q.item.char);
+            safeSet(LS_KEYS.confused, Array.from(state.confusedSet));
+            safeSet(LS_KEYS.known, Array.from(state.knownSet));
+            updateHeaderStats();
+          }
+          fb.className = 'rounded-xl p-3.5 mb-4 border border-red-300 bg-red-50 text-sm';
+          fb.innerHTML = `<strong class="text-seal">오답!</strong> 정답은 <span class="hanja-kai text-lg font-bold">${q.item.char}</span> (${q.item.huneum})`;
+        }
+        document.getElementById('quizScoreLive').textContent = `정답 ${state.quizScore}개`;
+        const nb = document.getElementById('btnNextQuizQuestion');
+        nb.textContent = state.quizCurrent + 1 >= tot ? '결과 보기' : '다음 문제 →';
+        nb.classList.remove('hidden');
+      }));
+    }
+
+    /*************************************************************************
+     * 8. 해서체 A4 인쇄 엔진 (대량 인쇄 보호)
+     *************************************************************************/
+    function updatePrintTitleDefault() {
+      const lv = state.selectedLevel === 'all' ? '전체' : state.selectedLevel;
+      const t = document.getElementById('printTypeSelect').value;
+      const suffix = t === 'worksheet' ? '해서체 쓰기 연습지' : (t === 'testHideMeaning' ? '훈·음 시험지' : '한자 쓰기 시험지');
+      document.getElementById('printTitleInput').value = `${lv} 한자 ${suffix}`;
+    }
+
+    function getPrintSourceList() {
+      if (state.printTarget === 'level') return getLevelFilteredDb();
+      if (state.printTarget === 'today') { const s = new Set(getTodaySeen()); return state.db.filter(h => s.has(h.char)); }
+      if (state.printTarget === 'confused') return state.db.filter(h => state.confusedSet.has(h.char));
+      return state.db.filter(h => state.printCustomSet.has(h.char));
+    }
+
+    function renderPrintCustomGrid() {
+      const q = document.getElementById('printCustomSearch').value.trim();
+      const filtered = state.db.filter(h => !q || h.char.includes(q) || h.huneum.includes(q));
+      const per = 25;
+      const maxP = Math.max(1, Math.ceil(filtered.length / per));
+      state.printCustomPage = Math.min(state.printCustomPage, maxP);
+      const slice = filtered.slice((state.printCustomPage - 1) * per, state.printCustomPage * per);
+      document.getElementById('printCustomPageInfo').textContent = `${state.printCustomPage} / ${maxP}`;
+      document.getElementById('printCustomCount').textContent = state.printCustomSet.size;
+      const grid = document.getElementById('printCustomGrid');
+      grid.innerHTML = slice.map(h => {
+        const chk = state.printCustomSet.has(h.char);
+        return `<button data-pc="${h.char}" class="p-1 rounded border text-center ${chk ? 'border-seal bg-red-50 font-bold' : 'border-borderWarm bg-white'}">
+          <div class="hanja-kai text-lg leading-none">${h.char}</div>
+          <div class="text-[9px] text-muted truncate">${h.huneum}</div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('[data-pc]').forEach(b => b.addEventListener('click', () => {
+        const c = b.dataset.pc;
+        if (state.printCustomSet.has(c)) state.printCustomSet.delete(c); else state.printCustomSet.add(c);
+        renderPrintCustomGrid();
+        renderPrintPreview();
+      }));
+    }
+
+    function renderPrintPreview() {
+      const source = getPrintSourceList();
+      document.getElementById('printTotalAvail').textContent = `(전체 ${source.length}자)`;
+      const start = Math.max(1, Number(document.getElementById('printRangeStart').value) || 1);
+      const end = Math.max(start, Number(document.getElementById('printRangeEnd').value) || 20);
+      const items = source.slice(start - 1, end);
+
+      const type = document.getElementById('printTypeSelect').value;
+      const title = document.getElementById('printTitleInput').value.trim() || '한자 해서체 학습지';
+      const font = document.getElementById('printFontSelect').value;
+      const grid = document.getElementById('printGridSelect').value;
+      const incAns = document.getElementById('chkIncludeAnswerKey').checked;
+      document.getElementById('printAnswerKeyWrap').classList.toggle('hidden', type === 'worksheet');
+
+      const box = document.getElementById('printPreviewContainer');
+      if (items.length === 0) {
+        box.innerHTML = `<div class="bg-white border border-borderWarm rounded-2xl p-10 text-center text-muted">인쇄할 한자가 없습니다.</div>`;
+        return;
+      }
+
+      const perPage = 5;
+      const pages = [];
+      for (let i = 0; i < items.length; i += perPage) {
+        const chunk = items.slice(i, i + perPage);
+        const rows = chunk.map((h, idx) => {
+          if (type === 'worksheet') {
+            const cells = [
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"><span class="${font}" style="font-size:15mm;color:#111;">${h.char}</span></div>`,
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"><span class="${font}" style="font-size:15mm;color:rgba(31,27,24,0.22);">${h.char}</span></div>`,
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"><span class="${font}" style="font-size:15mm;color:rgba(31,27,24,0.22);">${h.char}</span></div>`,
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"><span class="${font}" style="font-size:15mm;color:rgba(31,27,24,0.18);">${h.char}</span></div>`,
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"></div>`,
+              `<div class="print-cell ${grid}" style="width:22mm;height:22mm;"></div>`
+            ].join('');
+            return `<div style="border-bottom:1px dashed #D6CEBF;padding:3mm 0;">
+              <div style="display:flex;justify-content:space-between;font-size:10.5pt;margin-bottom:2mm;">
+                <div><strong>${h.huneum}</strong> <span style="font-size:8.5pt;color:#6B6259;">${h.level}${h.radical ? ` · 부수 ${h.radical}` : ''}${h.strokes ? ` · ${h.strokes}획` : ''}</span></div>
+                <div class="${font}" style="font-size:9pt;color:#374151;">${(h.words || []).join('  ')}</div>
+              </div>
+              <div style="display:flex;gap:2mm;">${cells}</div>
+            </div>`;
+          } else if (type === 'testHideMeaning') {
+            return `<div style="border-bottom:1px solid #E5E7EB;padding:4mm 0;display:flex;align-items:center;gap:5mm;">
+              <div style="width:8mm;font-weight:bold;color:#6B6259;">${start + i + idx}.</div>
+              <div class="print-cell ${grid}" style="width:22mm;height:22mm;"><span class="${font}" style="font-size:15mm;">${h.char}</span></div>
+              <div style="font-size:10.5pt;">훈·음: <span style="display:inline-block;border-bottom:1.5px solid #1F1B18;width:65mm;">&nbsp;</span></div>
+            </div>`;
+          } else {
+            return `<div style="border-bottom:1px solid #E5E7EB;padding:4mm 0;display:flex;align-items:center;gap:5mm;">
+              <div style="width:8mm;font-weight:bold;color:#6B6259;">${start + i + idx}.</div>
+              <div style="flex:1;font-size:13pt;font-weight:bold;">${h.huneum} <span style="font-size:9pt;color:#6B6259;">(${h.level})</span></div>
+              <div class="print-cell ${grid}" style="width:24mm;height:24mm;"></div>
+              <div class="print-cell ${grid}" style="width:24mm;height:24mm;"></div>
+            </div>`;
+          }
+        }).join('');
+        pages.push(`<div class="print-page">
+          <div style="border-bottom:2px solid #96251C;padding-bottom:2.5mm;margin-bottom:3mm;display:flex;justify-content:space-between;align-items:flex-end;">
+            <div><div style="font-size:15pt;font-weight:800;">${title}</div><div style="font-size:8.5pt;color:#6B6259;">한자 한 획 · 해서체 (${Math.floor(i / perPage) + 1}/${Math.ceil(items.length / perPage)})</div></div>
+            <div style="font-size:9pt;">날짜: 20__.__.__ &nbsp; 이름: __________</div>
+          </div>${rows}</div>`);
+      }
+      if (type !== 'worksheet' && incAns) {
+        pages.push(`<div class="print-page">
+          <div style="border-bottom:2px solid #2F5D62;padding-bottom:2.5mm;margin-bottom:4mm;font-size:15pt;font-weight:800;color:#2F5D62;">[정답지] ${title}</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;">
+            ${items.map((h, idx) => `<div style="border:1px solid #E5E7EB;padding:2mm;border-radius:4px;font-size:9.5pt;">${start + idx}. <span class="${font}" style="font-size:13pt;font-weight:bold;">${h.char}</span> ${h.huneum}</div>`).join('')}
+          </div></div>`);
+      }
+      box.innerHTML = pages.join('');
+    }
+
+    /*************************************************************************
+     * 9. 나무위키 배정한자 자동 파서 & 한자 목록 관리
+     *************************************************************************/
+    function detectLevelHeader(line) {
+      const s = line.trim();
+      if (/특급\s*Ⅱ|특급\s*2/.test(s)) return '특급Ⅱ';
+      if (/^특급(\b|$|\s)/.test(s)) return '특급';
+      if (/1급(\b|$|\s)/.test(s)) return '1급';
+      if (/2급(\b|$|\s)/.test(s)) return '2급';
+      if (/3급\s*Ⅱ|준\s*3급/.test(s)) return '3급Ⅱ';
+      if (/^3급(\b|$|\s)/.test(s)) return '3급';
+      if (/4급\s*Ⅱ|준\s*4급/.test(s)) return '4급Ⅱ';
+      if (/^4급(\b|$|\s)/.test(s)) return '4급';
+      if (/5급\s*Ⅱ|준\s*5급/.test(s)) return '5급Ⅱ';
+      if (/^5급(\b|$|\s)/.test(s)) return '5급';
+      if (/6급\s*Ⅱ|준\s*6급/.test(s)) return '6급Ⅱ';
+      if (/^6급(\b|$|\s)/.test(s)) return '6급';
+      if (/7급\s*Ⅱ|준\s*7급/.test(s)) return '7급Ⅱ';
+      if (/^7급(\b|$|\s)/.test(s)) return '7급';
+      if (/^8급(\b|$|\s)/.test(s)) return '8급';
+      return null;
+    }
+
+    function parseNamuWikiText() {
+      const raw = document.getElementById('parserInput').value || '';
+      const mode = document.getElementById('parserDefaultLevel').value;
+      let curLevel = mode === 'auto' ? (state.selectedLevel === 'all' ? '8급' : state.selectedLevel) : mode;
+      const results = [];
+      const hanjaRe = /([\u4E00-\u9FFF\u3400-\u4DBF])\s*(?:\(([^)]+)\)|:([^\s,\t]+(?:\s+[^\s,\t]+)?)|\s+([가-힣][가-힣\s\/]*))?/g;
+
+      raw.split(/\r?\n/).forEach(line => {
+        if (mode === 'auto' && line.length < 40) {
+          const det = detectLevelHeader(line);
+          if (det) { curLevel = det; return; }
+        }
+        let m;
+        while ((m = hanjaRe.exec(line)) !== null) {
+          const char = m[1];
+          const huneum = (m[2] || m[3] || m[4] || '').trim();
+          results.push({ char, level: curLevel, huneum });
+        }
+      });
+
+      const byLevel = {};
+      results.forEach(r => { byLevel[r.level] = (byLevel[r.level] || 0) + 1; });
+      state.parsedPreview = results;
+
+      const box = document.getElementById('parserPreviewBox');
+      box.classList.remove('hidden');
+      if (results.length === 0) {
+        box.textContent = '추출된 한자가 없습니다. 복사한 텍스트를 다시 확인해 주세요.';
+        document.getElementById('btnParseApply').disabled = true;
+      } else {
+        box.innerHTML = `<strong>총 ${results.length}건 추출 완료:</strong> ` + Object.entries(byLevel).map(([k, v]) => `<span class="inline-block px-2 py-0.5 bg-white border border-borderWarm rounded mr-1 mt-1">${k}: ${v}자</span>`).join('');
+        document.getElementById('btnParseApply').disabled = false;
+      }
+    }
+
+    function applyParsedData() {
+      const overwrite = document.getElementById('chkParserOverwriteLevel').checked;
+      const map = new Map(state.db.map(x => [x.char, x]));
+      let added = 0, updated = 0;
+      state.parsedPreview.forEach(p => {
+        if (map.has(p.char)) {
+          const ex = map.get(p.char);
+          if (overwrite) ex.level = p.level;
+          if (!ex.huneum && p.huneum) ex.huneum = p.huneum;
+          updated++;
+        } else {
+          const n = { char: p.char, level: p.level, huneum: p.huneum || '', radical: '', strokes: '', words: [] };
+          state.db.push(n);
+          map.set(p.char, n);
+          added++;
+        }
+      });
+      saveDb();
+      renderLevelBars();
+      updateHeaderStats();
+      renderManageTable();
+      document.getElementById('btnParseApply').disabled = true;
+      toast(`신규 ${added}자 추가 / 기존 ${updated}자 갱신 완료!`, 'success');
+    }
+
+    function renderManageTable() {
+      const q = document.getElementById('manageSearchInput').value.trim();
+      const mf = document.getElementById('manageMissingFilter').value;
+      const list = getLevelFilteredDb().filter(h => {
+        if (q && !h.char.includes(q) && !h.huneum.includes(q)) return false;
+        if (mf === 'missing' && h.radical && h.strokes && h.words && h.words.length > 0) return false;
+        return true;
+      });
+      const per = 50;
+      const maxP = Math.max(1, Math.ceil(list.length / per));
+      state.managePage = Math.min(state.managePage, maxP);
+      const slice = list.slice((state.managePage - 1) * per, state.managePage * per);
+      document.getElementById('manageCountLabel').textContent = `${list.length.toLocaleString()}자`;
+      document.getElementById('managePageInfo').textContent = `${state.managePage} / ${maxP}`;
+
+      const tbody = document.getElementById('manageTableBody');
+      tbody.innerHTML = slice.map(h => `
+        <tr class="hover:bg-hanji/60">
+          <td class="px-3 py-2 hanja-kai text-xl font-bold">${h.char}</td>
+          <td class="px-3 py-2 font-semibold text-seal">${h.level}</td>
+          <td class="px-3 py-2">${h.huneum || '-'}</td>
+          <td class="px-3 py-2 hanja-kai">${h.radical || '-'}</td>
+          <td class="px-3 py-2">${h.strokes || '-'}</td>
+          <td class="px-3 py-2 text-muted truncate max-w-[160px]">${(h.words || []).join(', ') || '-'}</td>
+          <td class="px-3 py-2 text-right whitespace-nowrap">
+            <button data-edit="${h.char}" class="px-2 py-1 rounded bg-hanji border border-borderWarm hover:bg-hanjiDark mr-1">수정</button>
+            <button data-del="${h.char}" class="px-2 py-1 rounded bg-white border border-red-200 text-seal hover:bg-red-50">삭제</button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.edit)));
+      tbody.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        state.db = state.db.filter(x => x.char !== b.dataset.del);
+        saveDb(); renderLevelBars(); updateHeaderStats(); renderManageTable();
+      }));
+    }
+
+    function openModal(char = null) {
+      const sel = document.getElementById('fLevel');
+      sel.innerHTML = ALL_LEVEL_IDS.map(id => `<option value="${id}">${id}</option>`).join('');
+      const item = char ? state.db.find(x => x.char === char) : null;
+      document.getElementById('fChar').value = item ? item.char : '';
+      document.getElementById('fLevel').value = item ? item.level : (state.selectedLevel === 'all' ? '8급' : state.selectedLevel);
+      document.getElementById('fHunEum').value = item ? item.huneum : '';
+      document.getElementById('fRadical').value = item ? item.radical : '';
+      document.getElementById('fStrokes').value = item ? item.strokes : '';
+      document.getElementById('fWords').value = item && item.words ? item.words.join(', ') : '';
+      document.getElementById('hanjaModal').classList.remove('hidden');
+    }
+
+    /*************************************************************************
+     * 10. 초기화 및 이벤트 바인딩
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('apiKeyInput').value = state.apiKey;
+      updateApiUI();
+      updateHeaderStats();
+      renderLevelBars();
+
+      // API 키 이벤트
+      document.getElementById('btnToggleApiMobile').addEventListener('click', () => document.getElementById('apiKeyPanel').classList.toggle('hidden'));
+      document.getElementById('btnToggleKeyVis').addEventListener('click', (e) => {
+        const inp = document.getElementById('apiKeyInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        e.target.textContent = inp.type === 'password' ? '보기' : '숨김';
+      });
+      document.getElementById('btnSaveApiKey').addEventListener('click', () => {
+        state.apiKey = document.getElementById('apiKeyInput').value.trim();
+        try { localStorage.setItem(LS_KEYS.apiKey, state.apiKey); } catch {}
+        updateApiUI(); toast('API 키가 저장되었습니다.', 'success');
+      });
+      document.getElementById('btnClearApiKey').addEventListener('click', () => {
+        state.apiKey = ''; document.getElementById('apiKeyInput').value = '';
+        try { localStorage.removeItem(LS_KEYS.apiKey); } catch {}
+        updateApiUI(); toast('API 키가 삭제되었습니다.', 'info');
+      });
+
+      // 확장 급수 토글
+      document.getElementById('btnToggleExtLevels').addEventListener('click', (e) => {
+        const bar = document.getElementById('extLevelBar');
+        bar.classList.toggle('hidden');
+        bar.classList.toggle('flex');
+        e.target.textContent = bar.classList.contains('hidden') ? '3급~특급 확장 보기 ▾' : '3급~특급 확장 접기 ▴';
+      });
+
+      // 탭 전환
+      document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      // 학습 필터 & 검색
+      document.getElementById('studyStatusFilter').addEventListener('change', (e) => { state.studyStatusFilter = e.target.value; rebuildStudyQueue(false); });
+      document.getElementById('btnStudyEmptyReset').addEventListener('click', () => { state.selectedLevel = 'all'; state.studyStatusFilter = 'all'; document.getElementById('studyStatusFilter').value = 'all'; renderLevelBars(); rebuildStudyQueue(true); });
+      document.getElementById('btnReshuffle').addEventListener('click', () => { rebuildStudyQueue(true); toast('새 랜덤 순서로 섞었습니다!', 'info'); });
+      document.getElementById('btnQuickJump').addEventListener('click', () => {
+        const q = document.getElementById('studyQuickSearch').value.trim();
+        if (!q) return;
+        const found = state.db.find(h => h.char === q || h.huneum.includes(q));
+        if (!found) return toast('해당 한자를 찾지 못했습니다.', 'warn');
+        state.selectedLevel = found.level; state.studyStatusFilter = 'all';
+        renderLevelBars(); rebuildStudyQueue(false);
+        const idx = state.studyQueue.findIndex(x => x.char === found.char);
+        if (idx >= 0) { state.studyIndex = idx; loadCurrentStudyChar(); }
+      });
+
+      // 모드 & 격자
+      document.getElementById('btnModeDemo').addEventListener('click', () => {
+        state.writerMode = 'demo';
+        document.getElementById('btnModeDemo').className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-ink text-white shadow-sm';
+        document.getElementById('btnModePractice').className = 'px-4 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink';
+        const cur = getCurrentChar(); if (cur) initWriter(cur);
+      });
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        state.writerMode = 'practice';
+        document.getElementById('btnModePractice').className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-seal text-white shadow-sm';
+        document.getElementById('btnModeDemo').className = 'px-4 py-2 rounded-lg text-sm font-semibold text-muted hover:text-ink';
+        const cur = getCurrentChar(); if (cur) initWriter(cur);
+      });
+      document.getElementById('gridStyleSelect').addEventListener('change', (e) => {
+        const st = document.getElementById('writerStage');
+        st.classList.remove('grid-mi', 'grid-cross', 'grid-none');
+        st.classList.add(e.target.value);
+      });
+      document.getElementById('chkShowOutline').addEventListener('change', () => { const cur = getCurrentChar(); if (cur) initWriter(cur); });
+
+      // 획순 버튼
+      document.getElementById('btnNextStroke').addEventListener('click', stepNextStroke);
+      document.getElementById('btnPrevStroke').addEventListener('click', stepPrevStroke);
+      document.getElementById('btnResetStrokes').addEventListener('click', () => { const c = getCurrentChar(); if (c) initWriter(c); });
+      document.getElementById('btnAnimateAll').addEventListener('click', () => {
+        if (!state.writer || state.isAnimating || state.useFreeCanvas) return;
+        state.isAnimating = true;
+        state.writer.animateCharacter({ onComplete: () => { state.isAnimating = false; state.currentStrokeIdx = state.totalStrokes; updateStrokeUI(state.totalStrokes, state.totalStrokes, '전체 시범 완료!'); } });
+      });
+      document.getElementById('btnPracticeNextStroke').addEventListener('click', () => { if (state.practiceAwaitingNext) startPractice(state.practiceStrokeIdx); });
+      document.getElementById('btnPracticeHint').addEventListener('click', () => { if (state.writer && !state.useFreeCanvas) state.writer.animateStroke(state.practiceStrokeIdx); });
+      document.getElementById('btnPracticeReset').addEventListener('click', () => { const c = getCurrentChar(); if (c) initWriter(c); });
+
+      // 자유 쓰기 Canvas
+      const cv = document.getElementById('freeCanvas');
+      const pos = (e) => {
+        const r = cv.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
+      };
+      cv.addEventListener('mousedown', (e) => { if (!state.useFreeCanvas) return; state.freeDrawing = true; state.freeCurrentPath = { size: Number(document.getElementById('brushSizeInput').value), points: [pos(e)] }; state.freePaths.push(state.freeCurrentPath); });
+      cv.addEventListener('mousemove', (e) => { if (!state.freeDrawing) return; state.freeCurrentPath.points.push(pos(e)); redrawFreeCanvas(); });
+      window.addEventListener('mouseup', () => { state.freeDrawing = false; });
+      cv.addEventListener('touchstart', (e) => { if (!state.useFreeCanvas) return; e.preventDefault(); state.freeDrawing = true; state.freeCurrentPath = { size: Number(document.getElementById('brushSizeInput').value), points: [pos(e)] }; state.freePaths.push(state.freeCurrentPath); }, { passive: false });
+      cv.addEventListener('touchmove', (e) => { if (!state.freeDrawing) return; e.preventDefault(); state.freeCurrentPath.points.push(pos(e)); redrawFreeCanvas(); }, { passive: false });
+      window.addEventListener('touchend', () => { state.freeDrawing = false; });
+      document.getElementById('btnFreeUndo').addEventListener('click', () => { state.freePaths.pop(); redrawFreeCanvas(); });
+      document.getElementById('btnFreeClear').addEventListener('click', () => { state.freePaths = []; state.freeCount = 0; redrawFreeCanvas(); updateStrokeUI(0, getCurrentChar()?.strokes || 0); });
+      document.getElementById('btnFreeCountStroke').addEventListener('click', () => { state.freeCount++; updateStrokeUI(state.freeCount, getCurrentChar()?.strokes || state.freeCount, `${state.freeCount}획 기록됨`); });
+
+      // 우측 정보 카드 버튼
+      document.getElementById('btnToggleMeaning').addEventListener('click', () => {
+        state.hideMeaning = !state.hideMeaning;
+        document.getElementById('infoMeaningBox').style.filter = state.hideMeaning ? 'blur(7px)' : 'none';
+        document.getElementById('btnToggleMeaning').textContent = state.hideMeaning ? '훈·음 보기' : '훈·음 가리기';
+      });
+      document.getElementById('btnMarkKnown').addEventListener('click', () => { const c = getCurrentChar(); if (c) toggleKnown(c.char); });
+      document.getElementById('btnMarkConfused').addEventListener('click', () => { const c = getCurrentChar(); if (c) toggleConfused(c.char); });
+      document.getElementById('btnPrevChar').addEventListener('click', () => { if (!state.studyQueue.length) return; state.studyIndex = (state.studyIndex - 1 + state.studyQueue.length) % state.studyQueue.length; loadCurrentStudyChar(); });
+      document.getElementById('btnNextChar').addEventListener('click', () => { if (!state.studyQueue.length) return; state.studyIndex = (state.studyIndex + 1) % state.studyQueue.length; loadCurrentStudyChar(); });
+      document.getElementById('btnAiMnemonic').addEventListener('click', () => runSingleAi('mnemonic'));
+      document.getElementById('btnAiWords').addEventListener('click', () => runSingleAi('words'));
+
+      // 키보드 단축키
+      window.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'study' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space' || e.code === 'ArrowRight') {
+          e.preventDefault();
+          if (state.writerMode === 'demo') stepNextStroke();
+          else if (state.practiceAwaitingNext) startPractice(state.practiceStrokeIdx);
+        } else if (e.key === 'n' || e.key === 'N') {
+          document.getElementById('btnNextChar').click();
+        } else if (e.key === 'p' || e.key === 'P') {
+          document.getElementById('btnPrevChar').click();
+        } else if (e.key === 'r' || e.key === 'R') {
+          const c = getCurrentChar(); if (c) initWriter(c);
+        }
+      });
+
+      // 퀴즈 이벤트
+      document.getElementById('btnStartQuiz').addEventListener('click', () => startQuiz());
+      document.getElementById('btnQuitQuiz').addEventListener('click', () => { document.getElementById('quizPlayCard').classList.add('hidden'); document.getElementById('quizSetupCard').classList.remove('hidden'); });
+      document.getElementById('btnNextQuizQuestion').addEventListener('click', () => {
+        if (state.quizCurrent + 1 >= state.quizQuestions.length) {
+          document.getElementById('quizPlayCard').classList.add('hidden');
+          document.getElementById('quizResultCard').classList.remove('hidden');
+          const tot = state.quizQuestions.length;
+          document.getElementById('quizResultSummary').textContent = `${tot}문제 중 ${state.quizScore}문제 정답 (${Math.round((state.quizScore / tot) * 100)}%)`;
+          const wl = document.getElementById('quizWrongList');
+          const br = document.getElementById('btnRetryWrongQuiz');
+          if (state.quizWrong.length) {
+            wl.classList.remove('hidden'); br.classList.remove('hidden');
+            wl.innerHTML = state.quizWrong.map(w => `<div class="flex justify-between bg-white px-3 py-1.5 rounded border border-borderWarm"><span><strong class="hanja-kai text-lg mr-2">${w.char}</strong>${w.huneum}</span><span class="text-xs text-muted">${w.level}</span></div>`).join('');
+          } else { wl.classList.add('hidden'); br.classList.add('hidden'); }
+        } else { state.quizCurrent++; renderQuizQuestion(); }
+      });
+      document.getElementById('btnRetryWrongQuiz').addEventListener('click', () => startQuiz(state.quizWrong.slice()));
+      document.getElementById('btnNewQuizSetup').addEventListener('click', () => { document.getElementById('quizResultCard').classList.add('hidden'); document.getElementById('quizSetupCard').classList.remove('hidden'); });
+
+      // 인쇄 이벤트
+      document.querySelectorAll('.pt-btn').forEach(b => b.addEventListener('click', () => {
+        state.printTarget = b.dataset.pt;
+        document.querySelectorAll('.pt-btn').forEach(x => {
+          x.className = x.dataset.pt === state.printTarget
+            ? 'pt-btn px-2 py-2 rounded-lg text-xs font-bold border border-seal bg-red-50 text-seal'
+            : 'pt-btn px-2 py-2 rounded-lg text-xs font-medium border border-borderWarm bg-white';
+        });
+        document.getElementById('printCustomPanel').classList.toggle('hidden', state.printTarget !== 'custom');
+        renderPrintPreview();
+      }));
+      ['printTypeSelect', 'printTitleInput', 'printFontSelect', 'printGridSelect', 'chkIncludeAnswerKey', 'printRangeStart', 'printRangeEnd'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => { if (id === 'printTypeSelect') updatePrintTitleDefault(); renderPrintPreview(); });
+      });
+      document.getElementById('printCustomSearch').addEventListener('input', () => { state.printCustomPage = 1; renderPrintCustomGrid(); });
+      document.getElementById('btnPrintCustomPrev').addEventListener('click', () => { if (state.printCustomPage > 1) { state.printCustomPage--; renderPrintCustomGrid(); } });
+      document.getElementById('btnPrintCustomNext').addEventListener('click', () => { state.printCustomPage++; renderPrintCustomGrid(); });
+      document.getElementById('btnDoPrint').addEventListener('click', () => window.print());
+
+      // 관리 & 파서 이벤트
+      document.getElementById('btnParsePreview').addEventListener('click', parseNamuWikiText);
+      document.getElementById('btnParseApply').addEventListener('click', applyParsedData);
+      document.getElementById('btnAiBatchEnrich').addEventListener('click', runAiBatchEnrich);
+      document.getElementById('manageSearchInput').addEventListener('input', () => { state.managePage = 1; renderManageTable(); });
+      document.getElementById('manageMissingFilter').addEventListener('change', () => { state.managePage = 1; renderManageTable(); });
+      document.getElementById('btnManagePrev').addEventListener('click', () => { if (state.managePage > 1) { state.managePage--; renderManageTable(); } });
+      document.getElementById('btnManageNext').addEventListener('click', () => { state.managePage++; renderManageTable(); });
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => openModal(null));
+      document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('hanjaModal').classList.add('hidden'));
+      document.getElementById('btnCancelModal').addEventListener('click', () => document.getElementById('hanjaModal').classList.add('hidden'));
+      document.getElementById('hanjaForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entry = {
+          char: document.getElementById('fChar').value.trim(),
+          level: document.getElementById('fLevel').value,
+          huneum: document.getElementById('fHunEum').value.trim(),
+          radical: document.getElementById('fRadical').value.trim(),
+          strokes: document.getElementById('fStrokes').value ? Number(document.getElementById('fStrokes').value) : '',
+          words: document.getElementById('fWords').value.split(',').map(s => s.trim()).filter(Boolean)
+        };
+        const idx = state.db.findIndex(x => x.char === entry.char);
+        if (idx >= 0) state.db[idx] = entry; else state.db.push(entry);
+        saveDb(); renderLevelBars(); updateHeaderStats(); renderManageTable();
+        document.getElementById('hanjaModal').classList.add('hidden');
+        toast(`'${entry.char}' 저장 완료`, 'success');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state.db, null, 2)], { type: 'application/json' }));
+        a.download = `hanja-db-${getTodayStr()}.json`;
+        a.click();
+      });
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const csv = '한자,급수,훈음,부수,총획,대표단어\n' + state.db.map(h => `"${h.char}","${h.level}","${h.huneum}","${h.radical}","${h.strokes}","${(h.words || []).join(';')}"`).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = `hanja-db-${getTodayStr()}.csv`;
+        a.click();
+      });
+      document.getElementById('inputImportJson').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const arr = JSON.parse(r.result);
+            if (!Array.isArray(arr)) throw new Error();
+            state.db = arr; saveDb(); renderLevelBars(); updateHeaderStats(); renderManageTable();
+            toast(`${arr.length}자 복원 완료!`, 'success');
+          } catch { toast('JSON 파일 형식이 올바르지 않습니다.', 'error'); }
+        };
+        r.readAsText(file); e.target.value = '';
+      });
+      document.getElementById('btnResetDefaultData').addEventListener('click', () => {
+        state.db = parseDefaultCompactData();
+        saveDb(); renderLevelBars(); updateHeaderStats(); renderManageTable(); rebuildStudyQueue(true);
+        toast('기본 1,000자로 초기화되었습니다.', 'info');
+      });
+
+      // 최초 학습 시작
+      rebuildStudyQueue(true);
+    });
+  </script>
+</body>
+</html>
